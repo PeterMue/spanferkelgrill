@@ -50,7 +50,7 @@ step(3,"Panels","s3","partition, right side, rear panel, burner wall, outside an
 "Seal the joint between partition and bottom sheet with food-safe high-temperature silicone."],
 "<b>Do not cut the burner wall</b> before the burners are measured and their use has been cleared.",z("part","sideR","rear","burner","angles")),
 step(4,"Bearings, motor and chain","s4","drive shaft, UFL004, cast iron bearing, motor heat shield, motor bracket, sprockets 15 / 45, chain 06B-1",[
-"Fit the cast iron bearing to the partition, flange on the motor side, with two M5 x 10 screws.",
+"Fit the cast iron bearing to the partition, flange on the motor side, with two M6 x 10 screws.",
 "Fit the front screws of the motor heat shield and hang the sheet in with 12 mm spacers. It covers the bearing flange.",
 "Put the UFL004 onto the two studs of the bearing carrier from the inside and tighten the nuts.",
 "Push the drive shaft with its welded socket through the partition from the chamber side. Hold the large sprocket in place, slide the shaft through it and into the UFL004.",

@@ -177,7 +177,7 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 - Spit tube 30 x 30 x 2 mm. Calculated with 40 kg evenly distributed, simply supported over 1355 mm: approx. 2.2 mm deflection, approx. 35 MPa bending stress.
 - Left: drive shaft D20 in one flange bearing UFL004 (on the bearing carrier in the left frame, locks the shaft lengthwise) and one cast iron bearing in the partition, socket (tube 35 x 35 x 2) welded to its end; the spit plugs in.
 - Right: removable pin D20 through a grey cast iron flange bearing in the side panel into a turned plug in the spit tube, secured with a cross bolt. The pin slides in the bearing, which takes up the thermal expansion of the spit.
-- Spit bearings: two identical parts (partition and right side panel), milled in one piece from the cast iron bar in stock (approx. 20 x 40 x 250 mm). Rhombic flange 40 x 70 x 8 mm (right side: flange in the chamber; partition: flange in the motor compartment), boss D30 x 10 mm through the panel, bore 20.2 mm. Two M5 x 10 screws from the other side into M5 threads in the flange, 52 mm apart, one above and one below. Right flange not thicker than 8 mm, otherwise the spit cannot be removed. Partition boss not longer than 10 mm, otherwise it touches the drive socket. Rusts, so season or wipe with cooking oil after cleaning.
+- Spit bearings: two identical parts (partition and right side panel), milled in one piece from the cast iron bar in stock (approx. 20 x 40 x 250 mm). Rhombic flange 40 x 70 x 8 mm (right side: flange in the chamber; partition: flange in the motor compartment), boss D30 x 10 mm through the panel, bore 20.2 mm. Two M6 x 10 screws from the other side into M6 threads in the flange, 52 mm apart, one above and one below. Right flange not thicker than 8 mm, otherwise the spit cannot be removed. Partition boss not longer than 10 mm, otherwise it touches the drive socket. Rusts, so season or wipe with cooking oil after cleaning.
 - Lynch pin D4 through the pin, about 5 mm inside the bearing flange: keeps the spit from creeping out of the drive socket.
 - Removal: remove lynch pin and cross bolt, pull the pin, slide the spit approx. 45 mm to the right (50 mm available), lift it out.
 - Forks: collars from the socket tube, welded prongs D8, clamped with M8 screws.
@@ -205,7 +205,7 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 | Stainless round bar D30 | 0.1 m | Turned plug for spit tube and socket | now |
 | Stainless round bar D8 | 1.2 m | Fork prongs, cross bars, pin handle | now |
 | Flange bearing UFL004 (20 mm bore) | 1 | Drive shaft, on the bearing carrier in the left frame | now |
-| Stainless pan head screws M5 x 10 | 4 | Two spit bearings (made from cast iron in stock) | now |
+| Stainless pan head screws M6 x 10 | 4 | Two spit bearings (made from cast iron in stock) | now |
 | Lynch pin or spring cotter D4, stainless | 1 | Axial stop on the removable pin | now |
 | Stainless screws/nuts M6 and M8 | set | Bearings, clamps | now |
 | Stainless wire or U-bolts | set | Fixing the pig's back to the spit | now |

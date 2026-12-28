@@ -16,7 +16,9 @@ Needs Fusion running with "Gas Spanferkelgrill" open and its MCP server enabled 
 | `render` | `cad/views/rendering.jpg` with Blender, uses a lot of memory |
 | `guides` | `Guide_EN.pdf` and `Guide_DE.pdf`; needs `export` and `images` |
 
-The scripts never save the Fusion document. Texts and some dimensions in `draw_de.py`, `draw_en.py`, `guide_en.py` and `guide_de.py` are typed in by hand: check them after model changes. `draw_en.py` takes its geometry from `draw_de.py`. It stops if a text has no English translation, and `guide_de.py` stops if a shopping list row has no German one.
+`export` removes the CAM data from the `.f3d`, because it contains local paths, and `check_private.py` stops the script if any are left. The scripts never save the Fusion document. Texts and some dimensions in `draw_de.py`, `draw_en.py`, `guide_en.py` and `guide_de.py` are typed in by hand: check them after model changes. `draw_en.py` takes its geometry from `draw_de.py`. It stops if a text has no English translation, and `guide_de.py` stops if a shopping list row has no German one.
+
+`bearing_cam.py` builds the Fusion Manufacture setup for the cast iron spit bearings and writes `cam/*.ngc` (LinuxCNC, one program per tool). It uses tools from the author's Fusion cloud library. `bearing_cam_check.py` simulates these programs and compares the result with the part; it needs NumPy.
 
 `pdf_preview.swift` turns PDF pages into images: `swiftc -o pdfx pdf_preview.swift`, then `pdfx file.pdf folder`.
 

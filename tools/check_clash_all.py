@@ -96,7 +96,7 @@ class Sk:
         if not cut: f.bodies.item(0).name = name
         return f
 def design():
-    d = adsk.fusion.Design.cast(app.activeProduct); assert d.userParameters.itemByName("model_version"), "wrong active document: " + app.activeDocument.name
+    d = adsk.fusion.Design.cast(app.activeDocument.products.itemByProductType("DesignProductType")); assert d.userParameters.itemByName("model_version"), "wrong active document: " + app.activeDocument.name
     return d
 def health(d):
     adsk.doEvents(); print("timeline", d.timeline.count, "unhealthy", [d.timeline.item(i).name for i in range(d.timeline.count) if d.timeline.item(i).healthState != 0])

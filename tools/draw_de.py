@@ -105,8 +105,8 @@ def bars():
 sheet("angles","Aluwinkel","Aluwinkel 20 x 20 x 2","6 Stück",scale="1:6",svg=bars(),note="Alle Enden gerade absägen. Löcher beim Zusammenbau durch die Bleche hindurch bohren, nicht vorher anreißen.")
 def bear():
     a,b=300,107; s=2; o=Re(a,b-70,16,140,"#dfe3e7")+Re(a+16,b-30,20,60,"#dfe3e7")+Re(a,b-20.2,36,40.4,"#fff")
-    for z in (-52,52): o+=Re(a,b+z-4.2,16,8.4,"#fff",.3)
-    return o+CL(a-6,b,a+44,b)+HD(a,a+16,b-77,"8",b-71,b-71)+HD(a,a+36,b+80,"18",b+71,b+31)+VD(b-30,b+30,a+50,"Ø30",a+37,a+37)+VD(b-20.2,b+20.2,a-8,"Ø20,2",a-1,a-1)+LD(a+8,b-52,a+48,b-58,"M5 (Kernloch 4,2)")+T(a+18,b+92,"Schnitt",z=3.4)
+    for z in (-52,52): o+=Re(a,b+z-5,16,10,"#fff",.3)
+    return o+CL(a-6,b,a+44,b)+HD(a,a+16,b-77,"8",b-71,b-71)+HD(a,a+36,b+80,"18",b+71,b+31)+VD(b-30,b+30,a+50,"Ø30",a+37,a+37)+VD(b-20.2,b+20.2,a-8,"Ø20,2",a-1,a-1)+LD(a+8,b-52,a+48,b-58,"M6 (Kernloch 5)")+T(a+18,b+92,"Schnitt",z=3.4)
 sheet("bearing","Spießlager","Grauguss",2,"Spit bearing (cast iron)","Flansch 40 x 70 mm, Enden R9, Seiten R20. Bohrung 20,2 mm durchgehend: Welle vorher messen, sie muss leicht laufen. Flansch rechts höchstens 8 mm, Zapfen an der Trennwand höchstens 10 mm.","spit_bearing.dxf",extra=bear())
 def shaft():
     a,b=80,80; o=Re(a,b-10,174,20,"#dfe3e7")+Re(a+164,b-17.5,55,35,"none")+Re(a+164,b-15.5,10,31,"#c9d3dd")+Ln(a+174,b-15.5,a+219,b-15.5,.25)+Ln(a+174,b+15.5,a+219,b+15.5,.25)+Re(a+164,b-10,10,20,"#dfe3e7")

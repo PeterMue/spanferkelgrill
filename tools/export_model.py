@@ -96,7 +96,7 @@ class Sk:
         if not cut: f.bodies.item(0).name = name
         return f
 def design():
-    d = adsk.fusion.Design.cast(app.activeProduct); assert d.userParameters.itemByName("model_version"), "wrong active document: " + app.activeDocument.name
+    d = adsk.fusion.Design.cast(app.activeDocument.products.itemByProductType("DesignProductType")); assert d.userParameters.itemByName("model_version"), "wrong active document: " + app.activeDocument.name
     return d
 def health(d):
     adsk.doEvents(); print("timeline", d.timeline.count, "unhealthy", [d.timeline.item(i).name for i in range(d.timeline.count) if d.timeline.item(i).healthState != 0])
@@ -126,7 +126,7 @@ def run(_context: str):
             else: L_.append([*(round(t*10,2) for t in g(e.startVertex.geometry)), *(round(t*10,2) for t in g(e.endVertex.geometry))])
         out[b.name] = {"lines": L_, "holes": sorted(C_), "slots": sorted(SL)}
     json.dump(out, open("@ROOT@/tools/work/parts.json","w"))
-    em = d.exportManager; print("f3d", em.execute(em.createFusionArchiveExportOptions("@ROOT@/cad/spanferkelgrill_v2.f3d")))
+    em = d.exportManager; print("f3d", em.execute(em.createFusionArchiveExportOptions("@ROOT@/tools/work/full.f3d")))
     print({k:(len(v["lines"]),len(v["holes"])) for k,v in out.items()})
     A = []
     for b in list(C["Housing"].bRepBodies)+list(C["Burner cradle (preliminary)"].bRepBodies):

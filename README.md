@@ -40,6 +40,7 @@ A self-built tabletop roaster for a suckling pig of up to 20 kg. Four gas infrar
 | [cad/spanferkelgrill_v2.step](cad/spanferkelgrill_v2.step) | The same model as STEP for other CAD programs |
 | [cad/print/tpu_foot.stl](cad/print/tpu_foot.stl) | Foot for 3D printing in TPU |
 | [cad/views/](cad/views/) | Pictures of the model |
+| [cam/](cam/) | LinuxCNC programs for the cast iron spit bearings. Simulated only, not run on a machine: check tools, zero point and clamping yourself |
 | [tools/](tools/) | Scripts that generate drawings, pictures and guides |
 
 ## Views
