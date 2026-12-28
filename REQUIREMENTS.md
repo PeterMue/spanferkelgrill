@@ -161,7 +161,7 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 
 - `Guide_EN.pdf`, `Guide_DE.pdf`: illustrated build guides with 26 dimension drawings (A3 appendix); cutting plan and shopping list are taken from this file, regenerate them after changes
 - `cad/spanferkelgrill_v2.f3d`: current detailed model (assemblies, parametric; the chain is not parametric)
-- `cad/spanferkelgrill.f3d`: first simplified version, superseded
+- `cad/spanferkelgrill_v2.step`: the same model for other CAD programs, without parameters
 - Rivets and the M5 rail screws are not modelled, only their holes.
 - `cad/views/`: screenshots of the current model
 - Assumed shapes and sizes until the parts are measured: burners, gear motor, controller, switch, UFL004 bearings (71 mm bolt spacing), piglet. Gas manifold is only a placeholder.

@@ -9,7 +9,7 @@ Needs Fusion running with "Gas Spanferkelgrill" open and its MCP server enabled 
 | Step | Result |
 |---|---|
 | `check` | Clash check and length test. Expected: 0 clash groups (housing), 9 intentional groups (all), 1557 / 1517 mm |
-| `export` | `cad/spanferkelgrill_v2.f3d` and the hole and outline data for the drawings |
+| `export` | `cad/spanferkelgrill_v2.f3d`, `cad/spanferkelgrill_v2.step` and the hole and outline data for the drawings |
 | `drawings` | `drawings/*.dxf` and `drawings/drill_plan.pdf`; needs `export` |
 | `views` | `cad/views/*.png` |
 | `images` | Pictures for the guides, and `cad/views/steps/*.jpg` for the main README |

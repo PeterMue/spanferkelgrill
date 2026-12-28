@@ -36,7 +36,8 @@ A self-built tabletop roaster for a suckling pig of up to 20 kg. Four gas infrar
 | [docs/components.md](docs/components.md) | Data and links for burners and motor |
 | [drawings/drill_plan.pdf](drawings/drill_plan.pdf) | Hole positions of the flat parts |
 | [drawings/](drawings/) | Flat parts as DXF, 1:1 in mm |
-| [cad/spanferkelgrill_v2.f3d](cad/spanferkelgrill_v2.f3d) | Current Fusion model |
+| [cad/spanferkelgrill_v2.f3d](cad/spanferkelgrill_v2.f3d) | Current Fusion model, parametric |
+| [cad/spanferkelgrill_v2.step](cad/spanferkelgrill_v2.step) | The same model as STEP for other CAD programs |
 | [cad/print/tpu_foot.stl](cad/print/tpu_foot.stl) | Foot for 3D printing in TPU |
 | [cad/views/](cad/views/) | Pictures of the model |
 | [tools/](tools/) | Scripts that generate drawings, pictures and guides |
