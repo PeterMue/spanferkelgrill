@@ -153,3 +153,12 @@ Fit the four folding handles, connect the earth lead to the left cover, then scr
 ## Changing the design
 
 The Fusion model is the source for drawings and pictures. After a change, regenerate them with the scripts described in [tools/README.md](tools/README.md), then check the texts in the guides and in this file.
+
+## License
+
+Copyright (c) 2026 PeterMue
+
+- **Design, drawings, pictures and documents:** [Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may share and adapt them, also commercially, if you give credit and state your changes.
+- **Scripts in `tools/`:** [MIT License](tools/LICENSE).
+
+Both licenses exclude warranty and limit liability. The safety warning at the top of this page applies as well.
