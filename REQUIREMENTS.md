@@ -118,9 +118,13 @@ Photos are in `reference-images/`. They serve as inspiration, not as an exact te
 
 ## Design proposals (not yet confirmed)
 
-- Housing including burner wall in 2 mm aluminium, flat panels riveted to the three welded frames and to aluminium angles 20 x 20 x 2. The right frame also closes the front edge of the right side panel. Open bottom with two 50 x 30 x 3 angle rails (30 mm leg horizontal, 50 mm leg pointing down) on six M8 levelling feet.
+- Housing including burner wall in 2 mm aluminium, flat panels riveted to the three welded frames and to aluminium angles 20 x 20 x 2. The right frame also closes the front edge of the right side panel. Open bottom with two 50 x 30 x 3 angle rails (30 mm leg horizontal, 50 mm leg pointing down) on six adjustable M8 feet.
 - Steel only where needed: spit, forks and shafts; heat shield below the roof above the burners (approx. 1345 x 200 mm); steel or stainless rivets/screws in the hot area. No galvanised parts in the hot area or in food contact.
 - Air gap around the burner heads, vent openings at the highest point, slotted holes for thermal expansion (approx. 3 mm over 1.35 m at 100 K).
+- Feet: M8 countersunk screws from above, flush with the rail, hold M8 x 40 extension nuts hidden behind the 50 mm rail leg. Feet D25 x 20 mm with M8 stud (bought rubber buffer or printed in TPU) screw into the nuts from below, locked with a jam nut. Adjustment approx. -4 / +5 mm.
+- The rail is only 3 mm thick, the screw head approx. 4 mm: countersink the upper end of each extension nut too (90 degrees, 10 mm diameter), otherwise the head neither sits flush nor clamps.
+- Printed version: `cad/print/tpu_foot.stl` (D25 x 14.4 mm, already in print orientation, hex pocket up, no supports). Hexagon bolt M8 x 35 from below into the pocket (head recessed approx. 3 mm), washer and jam nut on top: they carry the load and bring the foot to the modelled 20 mm. Without them the bolt is pushed out downwards.
+- Material of the feet: check the rail temperature in the trial run before relying on TPU or rubber; both must resist hot fat.
 - Drip tray: 4 stainless GN 1/1-40 containers hang by their rims between the rails (clear opening 509.5 mm). The rim sits about 1 mm (its thickness) above the rail.
 - Bottom sheet (194 x 507.5 mm) closes the motor compartment and runs under the partition up to the first container, whose rim rests on it. It is screwed from below to the left and partition frames. On the right a flat side sheet (36 x 507.5 mm) is riveted from below to the frame. Both are flush with the rails.
 - Seal the joint between partition and bottom sheet with food-safe high-temperature silicone, so no fat runs into the motor compartment.
@@ -201,6 +205,7 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 - Rivets and the M5 rail screws are not modelled, only their holes.
 - `cad/views/`: screenshots of the current model
 - Assumed shapes and sizes until the parts are measured: burners, gear motor, controller, switch, UFL004 bearings (71 mm bolt spacing), piglet. Gas manifold is only a placeholder.
+- `cad/print/`: 3D print files (TPU foot)
 - `drawings/drill_plan.pdf`: dimensioned hole positions for all panels
 - `drawings/*.dxf`: flat parts, 1:1 in mm, layers CUT and DRILL
 - Drawings are snapshots. Regenerate them after every model change.
@@ -263,7 +268,10 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 | Stainless strip 18 x 1.5 mm | 0.5 m | Burner retaining strips: 6 x 52, 2 x 27, 2 x 19 mm (the 19 mm ones are welded to the right frame) | with burner wall |
 | Stainless screws M5 x 25 with 2 nuts each | 16 | Support screws below and locking screws above the burners | with burner wall |
 | Screws M6 x 45 with nuts, spacers 12 mm + 14 mm each | 4 | Motor bracket to partition, motor heat shield clamped between the spacers | after measuring the motor |
-| Levelling feet M8, plate 30 mm, stud approx. 65 mm, 2 nuts each | 6 | Below the rails | with housing |
+| Stainless countersunk screws M8 x 16, 90 degrees | 6 | Feet, from above through the rails | with housing |
+| Extension nuts M8 x 40, 13 mm across flats, stainless | 6 | Feet | with housing |
+| Jam nuts M8 (4 mm), stainless | 6 | Lock the feet | with housing |
+| Rubber buffers D25 x 20 mm with stud M8 x 23, or printed TPU feet with hexagon bolt M8 x 35, washer M8 and a second jam nut each | 6 | Feet; soft enough not to scratch the table | with housing |
 | Stainless pan head screws M4 x 25 with washers and nuts, spacers 12 mm | 2 | Front fixing of the motor heat shield | with housing |
 | Stainless screws M4 | 33 | 14 for the control panel, 8 for the bottom sheet, 11 for the left cover (M4 x 8); tap M4 into the 3 mm frames (3.3 mm core hole), clearance holes 4.5 mm in the sheets | with housing |
 | Stainless screws M5 with lock nuts | 6 | Frames to rails | with housing |
