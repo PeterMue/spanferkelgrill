@@ -1,6 +1,6 @@
 def run(_context: str):
     import json, array
-    d = design(); out = []; path = "/path/to/project/tools/work/render/"; blob = open(path+"mesh.bin","wb"); tot = 0
+    d = design(); out = []; path = "@ROOT@/tools/work/render/"; blob = open(path+"mesh.bin","wb"); tot = 0
     for o in d.rootComponent.occurrences:
         m = o.transform2.asArray(); cn = o.component.name
         for b in o.component.bRepBodies:

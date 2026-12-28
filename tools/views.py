@@ -106,7 +106,7 @@ def run(_context: str):
         q = [b for c in ("Housing",) for b in occ[c].component.bRepBodies if b.name in hide]+[occ[n] for n in hide if n in occ]
         for x in q: x.isLightBulbOn = False
         cam = vp.camera; cam.isSmoothTransition = False; cam.cameraType = adsk.core.CameraTypes.PerspectiveCameraType; cam.target = P(*tgt); cam.eye = P(*eye); cam.upVector = adsk.core.Vector3D.create(0,0,1); cam.isFitView = False; vp.camera = cam; adsk.doEvents(); vp.refresh()
-        vp.saveAsImageFile(f"/path/to/project/tools/work/{fn}.png", 1300, 800)
+        vp.saveAsImageFile(f"@ROOT@/tools/work/{fn}.png", 1300, 800)
         for x in q: x.isLightBulbOn = True
     hid = ("Piglet (envelope, assumed)",)
     print("selected", app.userInterface.activeSelections.count); app.userInterface.activeSelections.clear()

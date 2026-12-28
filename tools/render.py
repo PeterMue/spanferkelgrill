@@ -1,7 +1,7 @@
 import bpy,json,math,sys,numpy as np
 from mathutils import Vector
 a=sys.argv[sys.argv.index("--")+1:]; W,H,SP,OUT=int(a[0]),int(a[1]),int(a[2]),a[3]
-D="/path/to/project/tools/work/render/"
+import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; D=ROOT+"tools/work/render/"
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 def mat(n,col,met=0,ro=.5,em=0,emc=None,**k):
     m=bpy.data.materials.new(n); m.use_nodes=True; p=next(x for x in m.node_tree.nodes if x.type=="BSDF_PRINCIPLED"); p.inputs["Base Color"].default_value=(*col,1); p.inputs["Metallic"].default_value=met; p.inputs["Roughness"].default_value=ro

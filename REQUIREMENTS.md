@@ -18,48 +18,7 @@ As of: 2026-12-28. Open items are marked "TBD".
 
 ## Existing components
 
-### Burners: 4x Güde GHS 4200 PIEZO (art. no. 17306)
-
-Source: manual `GHS-4200-PIEZO-17306.pdf`
-
-| Item | Value |
-|---|---|
-| Heat output | 2.9-4.5 kW each, continuously adjustable; 18 kW max. for all 4 |
-| Gas | Propane/butane, 50 mbar, 210-327 g/h each; approx. 1.3 kg/h max. for all 4 |
-| Supplied regulator / hose | 50 mbar, 1.5 kg/h / approx. 40 cm (max. 50 cm per manual) |
-| Nozzle | 0.9 mm |
-| Ignition | Piezo; hold the control for 15-20 s after ignition |
-| Flame failure device | Yes (safety valve) |
-| Size (L x W x H) | 320 x 230 x 380 mm, apparently including bottle bracket |
-| Heating head only | Not stated. Estimate from manual photos: reflector approx. 295 x 235 mm, plus valve protruding at the side to approx. 320 mm. To be measured |
-| Depth of heating head | Not stated; model uses 110 mm (retailer data). To be measured |
-| Weight | 1.95 kg net |
-
-Restrictions in the manual:
-
-- Outdoor use only, never unattended, must not be covered.
-- **Intended use is space heating only.**
-- **No structural modifications; original spare parts only.**
-- Guard grille must stay fitted.
-- Tilt is limited by a stop on the bracket to keep the approved radiation angle. No angle in degrees is stated.
-- Combustible materials: at least 2 m in radiation direction, 1.5 m on all other sides.
-- Regulator and hose must be replaced 10 years after manufacture.
-
-### Motor: POTYYH M120A-502
-
-Source: `amazon-getriebemotor.pdf`, [Amazon](https://www.amazon.de/dp/B0GSPDY152)
-
-| Item | Value |
-|---|---|
-| Power / voltage | 120 W / 220 V AC, 6 uF capacitor, reversible |
-| Motor speed | 90-1350 rpm at 50 Hz |
-| Gear ratio | 1:80 worm gear, i.e. approx. 1.1-16.9 rpm at the output |
-| Rated torque | 25 Nm |
-| Output | 14 mm bore |
-| Motor size | 90 x 90 x 250 mm (seller states 1-3 cm tolerance; to be measured) |
-| Controller size | 60 x 100 x 90 mm |
-| Supplied without | Mains cable |
-| Continuous load | Seller: do not run below 70 % speed under load, i.e. approx. 12 rpm at the output |
+Burners (4x Güde GHS 4200 PIEZO) and gear motor (POTYYH M120A-502): data, restrictions and links are in [docs/components.md](docs/components.md).
 
 ## Workshop
 
@@ -75,7 +34,7 @@ Source: `amazon-getriebemotor.pdf`, [Amazon](https://www.amazon.de/dp/B0GSPDY152
 
 ## Reference: last rented roaster
 
-Photos are in `reference-images/`. They serve as inspiration, not as an exact template.
+The rented roaster served as inspiration, not as an exact template. The photos are not part of this repository.
 
 - Keep: TBD
 - Improve: TBD
@@ -152,7 +111,7 @@ Photos are in `reference-images/`. They serve as inspiration, not as an exact te
 
 ## Open safety issues
 
-- Using the burners in a roaster is outside the manufacturer's intended use. Clarify with Güde and a gas specialist before building the burner wall. Draft inquiries: `BURNER_INQUIRY.md`.
+- Using the burners in a roaster is outside the manufacturer's intended use. Clarify with Güde and a gas specialist before building the burner wall.
 - Model currently tilts the burners approx. 40 degrees downwards from vertical. Check against the bracket stop of the real unit.
 - Common gas supply for 4 burners (manifold, hoses, regulator) to be specified and leak-tested by a gas specialist.
 
@@ -200,8 +159,7 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 
 ## CAD and drawings
 
-- `bauanleitung.pdf`: German build guide with 26 dimension drawings (A3 appendix); regenerate it after changes
-- `build_guide.pdf`: illustrated step-by-step guide; cutting plan and shopping list are taken from this file, regenerate it after changes
+- `Guide_EN.pdf`, `Guide_DE.pdf`: illustrated build guides with 26 dimension drawings (A3 appendix); cutting plan and shopping list are taken from this file, regenerate them after changes
 - `cad/spanferkelgrill_v2.f3d`: current detailed model (assemblies, parametric; the chain is not parametric)
 - `cad/spanferkelgrill.f3d`: first simplified version, superseded
 - Rivets and the M5 rail screws are not modelled, only their holes.

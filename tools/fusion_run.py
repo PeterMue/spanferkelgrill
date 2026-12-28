@@ -16,5 +16,6 @@ tools=json.loads(rpc("tools/list",{},2))["result"]["tools"]
 print([t["name"] for t in tools])
 name=next(t["name"] for t in tools if t["description"].startswith("Execute operations in the active Fusion model"))
 import sys
-script=open(sys.argv[1]).read()
+import os
+script=open(sys.argv[1]).read().replace("@ROOT@",os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 print(rpc("tools/call",{"name":name,"arguments":{"featureType":"script","object":{"script":script}}},3))

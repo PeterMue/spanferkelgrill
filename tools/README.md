@@ -2,7 +2,7 @@
 
 Scripts that generate the drawings, pictures and guides from the Fusion model.
 
-Needs Fusion running with "Gas Spanferkelgrill" open and its MCP server enabled (port 27182), Google Chrome, and Blender for the cover rendering. The project path is hard-coded in the scripts.
+Needs Fusion running with "Gas Spanferkelgrill" open and its MCP server enabled (port 27182), Google Chrome, and Blender for the cover rendering.
 
     ./tools/run.sh check export drawings images guides
 
@@ -12,11 +12,11 @@ Needs Fusion running with "Gas Spanferkelgrill" open and its MCP server enabled 
 | `export` | `cad/spanferkelgrill_v2.f3d` and the hole and outline data for the drawings |
 | `drawings` | `drawings/*.dxf` and `drawings/drill_plan.pdf`; needs `export` |
 | `views` | `cad/views/*.png` |
-| `images` | Pictures for the guides |
+| `images` | Pictures for the guides, and `cad/views/steps/*.jpg` for the main README |
 | `render` | `cad/views/rendering.jpg` with Blender, uses a lot of memory |
-| `guides` | `build_guide.pdf` and `bauanleitung.pdf`; needs `export` and `images` |
+| `guides` | `Guide_EN.pdf` and `Guide_DE.pdf`; needs `export` and `images` |
 
-The scripts never save the Fusion document. Texts and some dimensions in `draw_de.py`, `guide.py` and `guide_de.py` are typed in by hand: check them after model changes. `guide_de.py` stops if a shopping list row has no German translation.
+The scripts never save the Fusion document. Texts and some dimensions in `draw_de.py`, `draw_en.py`, `guide_en.py` and `guide_de.py` are typed in by hand: check them after model changes. `draw_en.py` takes its geometry from `draw_de.py`. It stops if a text has no English translation, and `guide_de.py` stops if a shopping list row has no German one.
 
 `pdf_preview.swift` turns PDF pages into images: `swiftc -o pdfx pdf_preview.swift`, then `pdfx file.pdf folder`.
 

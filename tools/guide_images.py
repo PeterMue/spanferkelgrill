@@ -10,7 +10,7 @@ def run(_context: str):
             if b.isLightBulbOn != w: b.isLightBulbOn = w
         for _ in range(2):
             cam = vp.camera; cam.isSmoothTransition = False; cam.cameraType = adsk.core.CameraTypes.PerspectiveCameraType; cam.target = P(*tgt); cam.eye = P(*eye); cam.upVector = adsk.core.Vector3D.create(0,0,1); cam.isFitView = False; vp.camera = cam; adsk.doEvents(); vp.refresh()
-        op = adsk.core.SaveImageFileOptions.create(f"/path/to/project/tools/work/guide/{fn}.png"); op.width = 1600; op.height = 1000; op.isBackgroundTransparent = True; op.isAntiAliased = True; vp.saveAsImageFileWithOptions(op)
+        op = adsk.core.SaveImageFileOptions.create(f"@ROOT@/tools/work/guide/{fn}.png"); op.width = 1600; op.height = 1000; op.isBackgroundTransparent = True; op.isAntiAliased = True; vp.saveAsImageFileWithOptions(op)
     F1 = ["Frame ","Bearing carrier"]; F2 = F1+["Rail "]; F3 = F2+["Partition","Side right","Rear panel","Burner wall","Stiffener rear","Stiffener slope"]; low = ["Levelling","Side sheets","Compartment"]; DR = low+["Drive","Motor heat shield"]; EL = DR+["Chamber light","Mains","Controls"]
     LEFT = ["-","Side left","Control panel","Front hem","Top","Angle hem motor","Angle hem chamber","Stiffener roof chamber"]
     try:

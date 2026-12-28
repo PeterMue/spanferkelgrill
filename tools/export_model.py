@@ -119,10 +119,10 @@ def run(_context: str):
                 L_ += [[round(t*10,2) for t in (*ps[k],*ps[k+1])] for k in range(12)]
             else: L_.append([*(round(t*10,2) for t in g(e.startVertex.geometry)), *(round(t*10,2) for t in g(e.endVertex.geometry))])
         out[b.name] = {"lines": L_, "holes": sorted(C_)}
-    json.dump(out, open("/path/to/project/tools/work/parts.json","w"))
-    em = d.exportManager; print("f3d", em.execute(em.createFusionArchiveExportOptions("/path/to/project/cad/spanferkelgrill_v2.f3d")))
+    json.dump(out, open("@ROOT@/tools/work/parts.json","w"))
+    em = d.exportManager; print("f3d", em.execute(em.createFusionArchiveExportOptions("@ROOT@/cad/spanferkelgrill_v2.f3d")))
     print({k:(len(v["lines"]),len(v["holes"])) for k,v in out.items()})
     A = []
     for b in list(C["Housing"].bRepBodies)+list(C["Burner cradle (preliminary)"].bRepBodies):
         if b.name.startswith(("Angle","Stiffener","Hold-down")): A.append((b.name, round(max(e.length for e in b.edges if isinstance(e.geometry, adsk.core.Line3D))*10,1)))
-    json.dump(A, open("/path/to/project/tools/work/angles.json","w")); print("ANGLES", A)
+    json.dump(A, open("@ROOT@/tools/work/angles.json","w")); print("ANGLES", A)

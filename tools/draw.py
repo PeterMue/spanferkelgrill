@@ -1,5 +1,5 @@
 import json, collections
-D="/path/to/project/tools/work/"; R="/path/to/project/drawings/"
+import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; D=ROOT+"tools/work/"; R=ROOT+"drawings/"
 P=json.load(open(D+"parts.json"))
 N=[("Side left","side_left","Side left","front edge = left, bottom edge = bottom","Removable cover: 4.5 mm holes for M4 screws. PRELIMINARY: 5.5 mm (screws) and 4.9 mm (rivets) belong to the folding handles (seller dimensions), check them first"),
 ("Bearing carrier","bearing_carrier","Bearing carrier (steel 3 mm)","front = left","Weld flush into the left frame. ASSUMED: two 8 mm stud holes (71 mm spacing), check against the bearing"),

@@ -1,5 +1,5 @@
 import json,collections,math
-D="/path/to/project/tools/work/"
+import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; D=ROOT+"tools/work/"
 P=json.load(open(D+"parts.json"))
 f=lambda v:(("%.1f"%(v+0.0)).rstrip("0").rstrip(".") or "0").replace("-0","0" if abs(v)<.05 else "-0").replace(".",",")
 VW,VH=396,214; K="#111"; RD="#c0260a"; BL="#1c5fa8"
