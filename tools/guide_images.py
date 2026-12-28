@@ -18,7 +18,7 @@ def run(_context: str):
         shot("cover",(-40,-190,95),(76,25,20),"**",["-"]); shot("s1",(-70,-180,120),(74,28,24),[],F1); shot("s2",(-60,-180,110),(74,28,16),low,F2); shot("s3",(-50,-185,110),(74,28,20),low,F3)
         shot("s4",(-75,-70,75),(16,28,22),DR,LEFT); shot("s5",(-90,-8,48),(8,31,24),EL,LEFT); shot("s6",(170,200,130),(80,42,30),EL+["Burner","Gas"],LEFT)
         shot("s7",(110,-120,-5),(80,28,45),low+["Burner","Heat shield"],["-","Side left","Control panel"]); shot("s8",(10,-130,85),(82,24,26),["Spit"],[]); shot("s9",(-40,-190,95),(76,25,20),"*",["-"])
-        shot("handle",(-26,2,17),(0,15,2.5),["Folding"],["Side left","Frame left"]); shot("light",(-28,-28,62),(13,12,45),["Chamber","Motor heat"],["Partition","Frame partition"])
+        shot("handle",(-26,-4.5,17),(0,8.5,2.5),["Folding"],["Side left","Frame left"]); shot("light",(-28,-28,62),(13,12,45),["Chamber","Motor heat"],["Partition","Frame partition"])
     finally:
         for x, v in zip(items, st0):
             if x.isLightBulbOn != v: x.isLightBulbOn = v

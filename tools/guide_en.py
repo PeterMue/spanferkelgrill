@@ -43,7 +43,7 @@ step(2,"Rails, feet and base","s2","2 rails 50 x 30 x 3, 6 screws M5, 6 sets of 
 step(3,"Panels","s3","partition, right side, rear panel, burner wall, outside angles 20 x 20 x 2, blind rivets 4 mm",[
 "Drill the panels first (4.1 mm), then transfer the holes to the frames and angles during assembly.",
 "Rivet the partition to the chamber side of its frame, so the chamber stays smooth.",
-"Rivet on the right side panel. Leave out the rivets at 145 and 425 mm in the lower row, the handles go there.",
+"Rivet on the right side panel. Leave out the rivets at 75 and 495 mm in the lower row, the handles go there.",
 "Rivet the rear panel and its outside angle.",
 "Rivet the burner wall with its two outside angles. The leg of the upper angle points towards the burners.",
 "Leave the gap along the upper edge of the burner wall open: it is the hot gas vent.",
@@ -88,6 +88,7 @@ step(8,"Spit","s8","square tubes 30 and 35 mm, round bars D20 / D30 / D8, second
 "Turn the spit by hand: it must run freely.",
 "To remove it: pull lynch pin, cross bolt and pin, slide the spit 45 mm to the right and lift it out."],"",z("spit","pin","fork","bearing","small")),
 step(9,"Cover, handles and finish","s9","left cover, control panel, 25 screws M4, 4 folding handles, 4 GN containers",[
+"Mill the 12 vent slots of the left cover: back it with scrap wood, clamp it with the sloped edge parallel to the table travel and cut each slot in one pass with a 6 mm end mill. Next slot: 14 mm across, 11.6 mm along.",
 "Rivet the upper two holes of each handle to the side panels with 4.8 mm rivets.",
 "Right side: screw the lower two holes through panel and frame with M5 screws and lock nuts.",
 "Connect the flexible earth lead to the left cover, long enough to put the cover aside.",

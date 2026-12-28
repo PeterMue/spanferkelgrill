@@ -9,7 +9,7 @@ E={ # id: title, material, quantity, notes
 "carrier":("Bearing carrier","Steel 3 mm","1","Weld flush into the left frame. "+VOR+"check the two Ø8 holes, 71 mm apart, on the purchased UFL004 bearing first."),
 "railF":("Front rail (30 mm leg, from above)","Aluminium angle 50 x 30 x 3","1",RN+" The 50 mm leg sits at the front edge and points down."),
 "railR":("Rear rail (30 mm leg, from above)","Aluminium angle 50 x 30 x 3","1",RN+" The 50 mm leg sits at the rear edge and points down."),
-"bottom":("Bottom sheet, motor compartment",AL,"1","Screw on from below, keep the slots clear."),
+"bottom":("Bottom sheet, motor compartment",AL,"1","12 slots, 6 mm wide, ends R3: the dimensions give the centres of the end radii. Mill with a 6 mm end mill in one pass. Screw on from below, keep the slots clear."),
 "sidesh":("Side sheet, right",AL,"1","Rivet to the right frame from below."),
 "part":("Partition",AL,"1","Seen from the right (chamber), front = left. "+VOR+"the 60 mm window and the four Ø4.3 holes belong to the lamp."),
 "sideR":("Right side panel",AL,"1","Seen from outside, front = left. "+VOR+"Ø5.5 and Ø4.9 belong to the folding handles, check on a real handle first."),
@@ -29,7 +29,7 @@ E={ # id: title, material, quantity, notes
 "pin":("Removable pin and plug","1.4301: round bars D20 and D30","1 each","Fit the outside of the plug to the inside of the spit tube (26 mm, measure first). A welded cross handle from D8 round bar can replace the Ø42 head."),
 "fork":("Meat fork","1.4301: square tube 35 x 35 x 2, round bar D8","2","Grind the prong tips slender. Mount one fork the other way round on the spit, so that both tips point towards each other. Clamp with an M8 screw."),
 "small":("Small parts","see drawing","see drawing","Make the retaining strips only after measuring the burners. Countersink the upper end of the extension nuts of the feet, 90° to 10 mm."),
-"cover":("Left cover (removable)",AL,"1","Seen from inside, front = left. "+VOR+"Ø5.5 (screws) and Ø4.9 (rivets) belong to the folding handles, check on a real handle first."),
+"cover":("Left cover (removable)",AL,"1","Seen from inside, front = left. 12 slots, 6 mm wide, ends R3, parallel to the slope. Blue dimensions: centre lines and centres of the end radii, from the sloped edge and its lower corner. "+VOR+"Ø5.5 (screws) and Ø4.9 (rivets) belong to the folding handles, check on a real handle first."),
 }
 X={"Ansicht von innen, vorne = links":"Seen from inside, front = left","Winkel 1:1":"Angle 1:1","Rote Punkte: Kernloch 3,3 mm, Gewinde M4":"Red dots: core hole 3.3 mm, M4 thread","(Lage siehe Blatt Deckel links)":"(positions on the sheet Left cover)","Trennwand, Stahl 30 x 30 x 3":"Partition, steel 30 x 30 x 3","Garraum rechts, VA 20 x 20 x 3":"Chamber right, stainless 20 x 20 x 3","Profil 1:1, Wandstärke 3":"Profile 1:1, wall thickness 3","Fußloch 90° gesenkt, 1:1":"Foot hole, 90° countersink, 1:1","Aluwinkel 20 x 20 x 2, 1:1":"Aluminium angle 20 x 20 x 2, 1:1",
 "1  Außenwinkel Rückwand oben":"1  Outside angle, rear panel top","2  Außenwinkel Brennerwand unten":"2  Outside angle, burner wall bottom","3  Außenwinkel Brennerwand oben":"3  Outside angle, burner wall top","4  Dachwinkel hinten, innen":"4  Roof angle, rear, inside","5  Winkel Vorderblende, Garraum":"5  Front hem angle, chamber","6  Winkel Vorderblende, Motorraum":"6  Front hem angle, motor comp.",

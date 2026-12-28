@@ -26,11 +26,16 @@ def spread(v,g):
         while len(c)>1 and c[-2][1]+(len(c[-2][0])-1)*g/2+g>c[-1][1]-(len(c[-1][0])-1)*g/2: b=c.pop(); c[-1][0]+=b[0]; c[-1][1]=sum(c[-1][0])/len(c[-1][0])
     return [m+(i-(len(q)-1)/2)*g for q,m in c for i in range(len(q))]
 SC=[(2,"2:1"),(1,"1:1"),(.5,"1:2"),(.4,"1:2,5"),(1/3,"1:3"),(.2,"1:5"),(.1,"1:10")]
-def flat(key,extra="",maxs=2,up=0):
+def flat(key,extra="",maxs=2,up=0,slotdim=False):
     L,H=P[key]["lines"],P[key]["holes"]; x0=min(min(l[0],l[2]) for l in L); y0=min(min(l[1],l[3]) for l in L)
     L=[[l[0]-x0,l[1]-y0,l[2]-x0,l[3]-y0] for l in L]; H=[[h[0]-x0,h[1]-y0,h[2]] for h in H]; W=max(max(l[0],l[2]) for l in L); G=max(max(l[1],l[3]) for l in L)
     s,sn=next((a,b) for a,b in SC if a<=maxs and W*a<=348 and G*a<=178); ox=28+(348-W*s)/2; oy=VH-23-(178-G*s)/2-up; X=lambda x:ox+x*s; Y=lambda y:oy-y*s
-    o="".join(Ln(X(l[0]),Y(l[1]),X(l[2]),Y(l[3]),.45) for l in L); ds=sorted({h[2] for h in H}); let={d:"ABCDEFGHJK"[i] for i,d in enumerate(ds)}
+    SL=[[q[0]-x0,q[1]-y0,q[2]-x0,q[3]-y0,q[4]] for q in P[key].get("slots",[])]; so=""
+    for a,b,c,d,w in SL:
+        t=math.atan2(d-b,c-a); r=w/2*s; u,v=-math.sin(t)*r,-math.cos(t)*r; x1,y1,x2,y2=X(a),Y(b),X(c),Y(d)
+        so+=f'<path d="M{x1+u:.2f} {y1+v:.2f}L{x2+u:.2f} {y2+v:.2f}A{r:.2f} {r:.2f} 0 0 1 {x2-u:.2f} {y2-v:.2f}L{x1-u:.2f} {y1-v:.2f}A{r:.2f} {r:.2f} 0 0 1 {x1+u:.2f} {y1+v:.2f}Z" fill="none" stroke="{K}" stroke-width=".35"/>'+CL(x1,y1,x2,y2)
+    if callable(extra): extra=extra(X,Y,s,SL)
+    o=so+"".join(Ln(X(l[0]),Y(l[1]),X(l[2]),Y(l[3]),.45) for l in L); ds=sorted({h[2] for h in H}); let={d:"ABCDEFGHJK"[i] for i,d in enumerate(ds)}
     vl=collections.defaultdict(list)
     for l in L:
         n=math.hypot(l[2]-l[0],l[3]-l[1])
@@ -43,6 +48,9 @@ def flat(key,extra="",maxs=2,up=0):
             k=round(h[ax],1)
             if k not in q: q[k]=[RD,h[1-ax]]
             q[k][1]=min(q[k][1],h[1-ax])
+        if slotdim:
+            for z in SL:
+                for p in (z[:2],z[2:4]): k=round(p[ax],1); q.setdefault(k,[K,p[1-ax]]); q[k][1]=min(q[k][1],p[1-ax])
         ks=sorted(q); pos=spread([X(k) for k in ks],3.05) if ax==0 else [-t for t in spread([-Y(k) for k in ks],3.05)]
         for k,t in zip(ks,pos):
             c,m=q[k]
@@ -84,7 +92,7 @@ prof=Pg([(186,30),(216,30),(216,33),(189,33),(189,80),(186,80)],"#dfe3e7")+HD(18
 RN="Vor dem Bohren einen GN-Behälter nachmessen (Korpus höchstens 507 mm lang). Die drei Löcher bei x = 79, 757,5 und 1456 mm von oben für M8 senken."
 sheet("railF","Schiene vorne (30-mm-Schenkel, von oben)","Aluwinkel 50 x 30 x 3",1,"Rail front",RN+" Der 50-mm-Schenkel sitzt an der Vorderkante und zeigt nach unten.","rail_front.dxf",extra=prof,up=-45)
 sheet("railR","Schiene hinten (30-mm-Schenkel, von oben)","Aluwinkel 50 x 30 x 3",1,"Rail rear",RN+" Der 50-mm-Schenkel sitzt an der Hinterkante und zeigt nach unten.","rail_rear.dxf",extra=prof,up=-45)
-sheet("bottom","Bodenblech Motorraum",AL,1,"Bottom sheet","Von unten verschrauben, Schlitze freihalten.","bottom_sheet.dxf")
+sheet("bottom","Bodenblech Motorraum",AL,1,"Bottom sheet","12 Schlitze, 6 mm breit, Enden R3: bemaßt sind die Mittelpunkte der Enden. Mit 6-mm-Fräser in einem Zug fräsen. Von unten verschrauben, Schlitze freihalten.","bottom_sheet.dxf",slotdim=True)
 sheet("sidesh","Randblech rechts",AL,1,"Side sheet right","Von unten an den rechten Rahmen nieten.","side_sheet_right.dxf")
 sheet("part","Trennwand",AL,1,"Partition","Ansicht von rechts (Garraum), vorne = links. "+VOR+"Fenster 60 mm und vier Löcher Ø4,3 gehören zur Lampe.","partition.dxf")
 sheet("sideR","Seitenblech rechts",AL,1,"Side right","Ansicht von außen, vorne = links. "+VOR+"Ø5,5 und Ø4,9 gehören zu den Klappgriffen, erst am echten Griff prüfen.","side_right.dxf")
@@ -148,7 +156,16 @@ def small():
     a,b=230,140; o+=Re(a,b-7,96,14,"#dfe3e7")+CL(a-5,b,a+101,b)+HD(a,a+96,b+16,"96",b+8,b+8)+VD(b-7,b+7,a-10,"Ø14",a-1,a-1)+T(a+48,b+27,"Motorwelle, Rundstahl D14 (vorläufig)",z=3.6,b='font-weight="bold"')+T(a+48,b+33,"Länge und Passfeder erst nach dem Messen des Motors",z=2.9)
     return o
 sheet("small","Kleinteile","siehe Zeichnung","siehe Zeichnung",scale="1:1",svg=small(),note="Haltestreifen erst fertigen, wenn die Strahler gemessen sind. Verlängerungsmuttern der Füße oben 90° auf 10 mm senken.")
-sheet("cover","Deckel links (abnehmbar)",AL,1,"Side left","Ansicht von innen, vorne = links. "+VOR+"Ø5,5 (Schrauben) und Ø4,9 (Nieten) gehören zu den Klappgriffen, erst am echten Griff prüfen.","side_left.dxf")
+def vents(X,Y,s,SL): # dimensions of the side vents, turned parallel to the slope: u along it from the lower corner, v away from it
+    g=math.hypot(190,230); su,cu=190/g,230/g; loc=lambda x,y:(-(570-x)*su-(y-300)*cu,(570-x)*cu-(y-300)*su)
+    q=sorted((loc(*z[:2])+loc(*z[2:4]) for z in SL),key=lambda t:t[1]); assert len(q)==12
+    for a,b in zip(q,q[1:]): assert abs(b[1]-a[1]-14)<.03 and abs(a[0]-b[0]-11.57)<.03,(a,b)
+    a,b,c,d=q[0],q[1],q[-2],q[-1]; assert abs(a[1]-100)<.03 and abs(a[0]+230)<.03 and abs(a[0]-a[2]-84)<.03 and abs(a[1]-a[3])<.03
+    t=lambda z:z*s
+    i=HD(t(a[0]),0,t(72),"230",t(97),1)+HD(t(a[2]),t(a[0]),t(72),"84",t(97),t(97))+VD(0,t(a[1]),t(-190),"100",None,t(a[0])+1)
+    i+=VD(t(a[3]),t(b[3]),t(-352),"14",t(a[2])-1,t(b[2])-1)+HD(t(d[0]),t(c[0]),t(d[1]+40),"11,6",t(d[1])+1,t(c[1])+1)
+    return f'<g transform="translate({X(570):.2f} {Y(300):.2f}) rotate({math.degrees(math.atan2(230,190)):.2f})">{i}</g>'
+sheet("cover","Deckel links (abnehmbar)",AL,1,"Side left","Ansicht von innen, vorne = links. 12 Schlitze, 6 mm breit, Enden R3, parallel zur Schräge. Blaue Maße: Mittellinien und Mittelpunkte der Enden, ab der Schräge und ihrer unteren Ecke. "+VOR+"Ø5,5 (Schrauben) und Ø4,9 (Nieten) gehören zu den Klappgriffen, erst am echten Griff prüfen.","side_left.dxf",extra=vents)
 NR={s[0]:i+1 for i,s in enumerate(S)}
 def html():
     o=""

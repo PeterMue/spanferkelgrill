@@ -1,4 +1,4 @@
-import json, collections
+import json, collections, math
 import os; ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))+"/"; D=ROOT+"tools/work/"; R=ROOT+"drawings/"
 P=json.load(open(D+"parts.json"))
 N=[("Side left","side_left","Side left","front edge = left, bottom edge = bottom","Removable cover: 4.5 mm holes for M4 screws. PRELIMINARY: 5.5 mm (screws) and 4.9 mm (rivets) belong to the folding handles (seller dimensions), check them first"),
@@ -22,16 +22,21 @@ pages=[]
 for key,fn,title,ori,note in N:
     L=P[key]["lines"]; H=P[key]["holes"]
     x0=min(min(l[0],l[2]) for l in L); y0=min(min(l[1],l[3]) for l in L)
-    L=[[l[0]-x0,l[1]-y0,l[2]-x0,l[3]-y0] for l in L]; H=[[h[0]-x0,h[1]-y0,h[2]] for h in H]
+    L=[[l[0]-x0,l[1]-y0,l[2]-x0,l[3]-y0] for l in L]; H=[[h[0]-x0,h[1]-y0,h[2]] for h in H]; SL=[[q[0]-x0,q[1]-y0,q[2]-x0,q[3]-y0,q[4]] for q in P[key].get("slots",[])]
     W=max(max(l[0],l[2]) for l in L); T=max(max(l[1],l[3]) for l in L)
     x=["0","SECTION","2","HEADER","9","$INSUNITS","70","4","0","ENDSEC","0","SECTION","2","ENTITIES"]
     for l in L: x+=["0","LINE","8","CUT","10",str(l[0]),"20",str(l[1]),"30","0","11",str(l[2]),"21",str(l[3]),"31","0"]
     for h in H: x+=["0","CIRCLE","8","DRILL","10",str(h[0]),"20",str(h[1]),"30","0","40",str(h[2]/2)]
+    for a,b,c,d,w in SL:
+        t=math.atan2(d-b,c-a); r=w/2; u,v=-math.sin(t)*r,math.cos(t)*r; q=math.degrees(t)
+        for k in (1,-1): x+=["0","LINE","8","CUT","10",str(a+k*u),"20",str(b+k*v),"30","0","11",str(c+k*u),"21",str(d+k*v),"31","0"]
+        for X,Y,s0 in ((a,b,q+90),(c,d,q-90)): x+=["0","ARC","8","CUT","10",str(X),"20",str(Y),"30","0","40",str(r),"50",str(s0%360),"51",str((s0+180)%360)]
     open(R+fn+".dxf","w").write("\n".join(x+["0","ENDSEC","0","EOF",""]))
     m=max(W,T)*.03; r=max(W/900,1)
     svg=f'<svg viewBox="{-m} {-m} {W+2*m} {T+2*m}" preserveAspectRatio="xMidYMid meet">'
     svg+="".join(f'<line x1="{l[0]}" y1="{T-l[1]}" x2="{l[2]}" y2="{T-l[3]}" stroke="#000" stroke-width="{1.2*r}"/>' for l in L)
-    svg+="".join(f'<circle cx="{h[0]}" cy="{T-h[1]}" r="{max(h[2]/2,2.6*r)}" fill="none" stroke="#c00" stroke-width="{.9*r}"/>' for h in H)+"</svg>"
+    svg+="".join(f'<circle cx="{h[0]}" cy="{T-h[1]}" r="{max(h[2]/2,2.6*r)}" fill="none" stroke="#c00" stroke-width="{.9*r}"/>' for h in H)+"".join(f'<line x1="{a}" y1="{T-b}" x2="{c}" y2="{T-d}" stroke="#000" stroke-width="{w}" stroke-linecap="round"/>' for a,b,c,d,w in SL)+"</svg>"
+    slots="" if not SL else f'<p style="margin-top:6px"><b>{len(SL)} slots, {f(SL[0][4])} mm wide, ends R{f(SL[0][4]/2)}.</b> Centres of the two end radii, one pass from centre to centre:</p><table><tr><th>Slot</th><th>X1</th><th>Y1</th><th>X2</th><th>Y2</th></tr>'+"".join(f"<tr><td>{i+1}</td>"+"".join(f"<td>{f(t)}</td>" for t in q[:4])+"</tr>" for i,q in enumerate(SL))+"</table>"
     # group into rows
     left=[tuple(h) for h in H]; rows=[]
     while left:
@@ -47,7 +52,7 @@ for key,fn,title,ori,note in N:
     def row(i,k,v):
         if len(v)==1: return f"<tr><td>{f(v[0]) if i else f(k[0])}</td><td>{f(k[0]) if i else f(v[0])}</td><td>{f(k[1])}</td></tr>"
         a=", ".join(f(t) for t in v); return f"<tr><td>{a if i else f(k[0])}</td><td>{f(k[0]) if i else a}</td><td>{f(k[1])}</td></tr>"
-    pages.append(f'<section><h1>{title}</h1><p><b>{f(W)} x {f(T)} mm</b>, {len(H)} holes. Origin: lower left. Orientation: {ori}.</p>'+(f'<p class="n">{note}</p>' if note else "")+svg+"<table><tr><th>X from left (mm)</th><th>Y from bottom (mm)</th><th>Dia.</th></tr>"+"".join(row(*q) for q in rows)+"</table></section>")
+    pages.append(f'<section><h1>{title}</h1><p><b>{f(W)} x {f(T)} mm</b>, {len(H)} holes. Origin: lower left. Orientation: {ori}.</p>'+(f'<p class="n">{note}</p>' if note else "")+svg+"<table><tr><th>X from left (mm)</th><th>Y from bottom (mm)</th><th>Dia.</th></tr>"+"".join(row(*q) for q in rows)+"</table>"+slots+"</section>")
     print(fn,f(W),"x",f(T),len(H))
 pts=[(0,0),(570,0),(570,300),(380,530),(0,530)]
 lab=[("Bottom","570","45 / 45",285,22),("Rear","300","45 / 19.8",545,150),("Slope","298.3","19.8 / 25.2",455,395),("Top","380","25.2 / 45",190,500),("Front","530","45 / 45",28,265)]

@@ -110,15 +110,21 @@ def run(_context: str):
     out = {}
     for b in [b for n in ("Housing","Compartment cover","Drive","Side sheets","Motor heat shield","Chamber light (GU10, assumed)") for b in C[n].bRepBodies]:
         if b.name not in M: continue
-        g = fn[M[b.name]]; fc = max((f for f in b.faces if isinstance(f.geometry, adsk.core.Plane) and (not b.name.startswith('Rail') or abs(f.geometry.normal.z) > .9)), key=lambda f: f.area); L_, C_ = [], []
+        g = fn[M[b.name]]; fc = max((f for f in b.faces if isinstance(f.geometry, adsk.core.Plane) and (not b.name.startswith('Rail') or abs(f.geometry.normal.z) > .9)), key=lambda f: f.area); L_, C_ = [], []; SL = []; skip = set()
+        if b.name in ("Side left","Bottom sheet"):   # slots with round ends: centre 1, centre 2, width
+            for lp in fc.loops:
+                a = [e.geometry for e in lp.edges if isinstance(e.geometry, adsk.core.Arc3D)]
+                if lp.isOuter or lp.edges.count != 4 or len(a) != 2: continue
+                SL.append([round(t*10,2) for q in sorted((g(k.center) for k in a), key=lambda t: (t[1], t[0])) for t in q]+[round(a[0].radius*20,2)]); skip |= {e.tempId for e in lp.edges}
         for e in fc.edges:
+            if e.tempId in skip: continue
             c = e.geometry
             if isinstance(c, adsk.core.Circle3D): C_.append([*(round(t*10,2) for t in g(c.center)), round(c.radius*20,2)])
             elif isinstance(c, adsk.core.Arc3D):
                 ok, t0, t1 = c.evaluator.getParameterExtents(); ok, ps = c.evaluator.getPointsAtParameters([t0+(t1-t0)*k/12 for k in range(13)]); ps = [g(q) for q in ps]
                 L_ += [[round(t*10,2) for t in (*ps[k],*ps[k+1])] for k in range(12)]
             else: L_.append([*(round(t*10,2) for t in g(e.startVertex.geometry)), *(round(t*10,2) for t in g(e.endVertex.geometry))])
-        out[b.name] = {"lines": L_, "holes": sorted(C_)}
+        out[b.name] = {"lines": L_, "holes": sorted(C_), "slots": sorted(SL)}
     json.dump(out, open("@ROOT@/tools/work/parts.json","w"))
     em = d.exportManager; print("f3d", em.execute(em.createFusionArchiveExportOptions("@ROOT@/cad/spanferkelgrill_v2.f3d")))
     print({k:(len(v["lines"]),len(v["holes"])) for k,v in out.items()})
