@@ -1,0 +1,23 @@
+# Tools
+
+Scripts that generate the drawings, pictures and guides from the Fusion model.
+
+Needs Fusion running with "Gas Spanferkelgrill" open and its MCP server enabled (port 27182), Google Chrome, and Blender for the cover rendering. The project path is hard-coded in the scripts.
+
+    ./tools/run.sh check export drawings images guides
+
+| Step | Result |
+|---|---|
+| `check` | Clash check and length test. Expected: 0 clash groups (housing), 9 intentional groups (all), 1557 / 1517 mm |
+| `export` | `cad/spanferkelgrill_v2.f3d` and the hole and outline data for the drawings |
+| `drawings` | `drawings/*.dxf` and `drawings/drill_plan.pdf`; needs `export` |
+| `views` | `cad/views/*.png` |
+| `images` | Pictures for the guides |
+| `render` | `cad/views/rendering.jpg` with Blender, uses a lot of memory |
+| `guides` | `build_guide.pdf` and `bauanleitung.pdf`; needs `export` and `images` |
+
+The scripts never save the Fusion document. Texts and some dimensions in `draw_de.py`, `guide.py` and `guide_de.py` are typed in by hand: check them after model changes. `guide_de.py` stops if a shopping list row has no German translation.
+
+`pdf_preview.swift` turns PDF pages into images: `swiftc -o pdfx pdf_preview.swift`, then `pdfx file.pdf folder`.
+
+`work/` holds generated files and is not in Git.
