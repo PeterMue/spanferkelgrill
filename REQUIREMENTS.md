@@ -200,6 +200,8 @@ Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burn
 
 ## CAD and drawings
 
+- `bauanleitung.pdf`: German build guide with 26 dimension drawings (A3 appendix); regenerate it after changes
+- `build_guide.pdf`: illustrated step-by-step guide; cutting plan and shopping list are taken from this file, regenerate it after changes
 - `cad/spanferkelgrill_v2.f3d`: current detailed model (assemblies, parametric; the chain is not parametric)
 - `cad/spanferkelgrill.f3d`: first simplified version, superseded
 - Rivets and the M5 rail screws are not modelled, only their holes.
