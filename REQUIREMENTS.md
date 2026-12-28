@@ -134,10 +134,14 @@ Photos are in `reference-images/`. They serve as inspiration, not as an exact te
 - Lamp plate (112 x 124 mm, 68 mm cutout) on the same screws, set between two nuts, 19 mm behind the glass. The ring is held by its own spring clips as in a ceiling and stays tiltable.
 - Motor controller and both switches sit 150 mm lower in the control panel to make room.
 - Glass: thin stove sealing tape on both sides, tighten only lightly. Check the permitted ambient temperature of the lamp against the trial run. Protective earth on all metal parts, supply through an RCD, connection checked by a qualified electrician.
-- Carrying handles (preliminary): one fixed stainless bow handle per side, 160 mm hole spacing, horizontal at z = 360 mm, screwed through the side panel into a 200 x 60 x 2 mm aluminium backing plate inside. Carry with two people, cold only, without pig, GN containers and gas bottle. The right handle gets hot during operation.
-- Mains connection (preliminary): M20 cable gland low on the left side panel at the rear, closed terminal box 80 x 80 x 40 mm on the inside of the left panel, reachable after removing the control panel, M6 earth stud next to it.
+- Left side panel is a removable cover for access to the electrics: 11 screws M4 into threads in the left frame plus the four lower handle screws M5. No rivets and no cable entry in it. Flexible green/yellow lead from the cover to the earth stud, long enough to put the cover aside.
+- Always pull the mains plug before removing the cover; it is also part of the chain guard.
+- Bearing carrier: flat steel 60 x 3 mm, 510 mm long, welded flush into the left frame at z = 240-300 mm (rear upper corner trimmed to the slope angle). It carries the UFL004 on two welded M8 studs (ground flush outside), so shaft and chain stay in place without the cover. The bearing moves 3 mm inwards, 3 mm clearance remains to the large sprocket.
+- Carrying handles (preliminary): four folding chest handles (base 100 x 57 mm, set of 4), two per side, low on the side panels. Upper two holes riveted to the panel, lower two screwed M5 through panel and bottom frame angle. Left side: weld M5 nuts to the inside of the angle, they are not reachable with the cover closed. They replace one frame rivet each on the right panel (y = 145 and 425 mm).
+- Handle dimensions from the seller picture: holes 83 mm apart in the upper row, 67 mm in the lower row, rows 39 mm apart, bail reaches 46 mm below the hinge; stated capacity 50 kg (not said whether per handle). Thickness, rod and hole diameter are assumed. Check on the real handles before drilling. Carry cold only, without pig, GN containers and gas bottle.
+- Mains connection (preliminary): M20 cable gland low in the rear panel of the motor compartment, closed terminal box 80 x 80 x 40 mm and M6 earth stud above it on the inside of the rear panel. All reachable after removing the left cover.
 - Protective earth to panels, all three frames, motor, controller, lamp plate and lamp ring. Remove paint under the contact points. Wiring diagram and final connection by a qualified electrician.
-- Keep cables away from chain, sprockets and partition; fix them along the left side and the bottom.
+- Keep cables away from chain, sprockets and partition; fix them along the rear panel and the bottom, not on the removable cover.
 - The 6 uF capacitance is a data sheet value of the motor; no separate purchase planned. The seller lists motor and speed controller as contents. The small capacitor box in the model is an assumption, check on delivery.
 - Trial run without pig, measuring temperatures of roof, burner wall and motor compartment. Compare the air temperature at the motor after about one hour with its rating plate; add a small fan if it is too hot.
 - Mount complete, unmodified heating heads (incl. grille, valve and flame failure device) in a removable cradle, rear side open for cooling and combustion air.
@@ -153,7 +157,7 @@ Photos are in `reference-images/`. They serve as inspiration, not as an exact te
 | Sheet | Parts (mm) |
 |---|---|
 | A | Top 1517 x 380, rear 1517 x 300, burner wall 1517 x 298.3, control panel 160 x 480 |
-| B | 2 sides + partition 570 x 530 each (cut slope afterwards), front hem 1517 x 52, bottom sheet 194 x 507.5, side sheet 36 x 507.5, 3 x motor bracket layer 144 x 99, motor heat shield 500 x 340, lamp plate 112 x 124, 2 x handle backing plate 200 x 60 |
+| B | 2 sides + partition 570 x 530 each (cut slope afterwards), front hem 1517 x 52, bottom sheet 194 x 507.5, side sheet 36 x 507.5, 3 x motor bracket layer 144 x 99, motor heat shield 500 x 340, lamp plate 112 x 124 |
 
 Sheet A uses 985 of 1000 mm in width, so cut precisely.
 The remainder of sheet B next to and above the front hem is enough for the small parts.
@@ -188,7 +192,7 @@ Welded frames, 3 pieces with the same cuts:
 
 The stainless frame needs 2.08 m plus kerfs, so one 2 m bar is not quite enough. Tack all frames flat on the same template, check the diagonals, then weld. Grind the welds flush on the outer faces, the panels lie on them. Prime and paint the steel frames all round before cladding (heat-resistant paint, no galvanising): bare steel rusts and corrodes the aluminium where they touch when wet. Weld steel with steel filler and keep separate grinding discs and brushes for the stainless frame.
 
-Rivets: approx. 270 pieces of 4 mm, of which approx. 225 stainless (frames, burner wall, rear edges). Hole diameter 4.1 mm.
+Rivets: approx. 240 pieces of 4 mm, of which approx. 195 stainless (frames, burner wall, rear edges). Hole diameter 4.1 mm.
 
 ## CAD and drawings
 
@@ -206,7 +210,7 @@ Rivets: approx. 270 pieces of 4 mm, of which approx. 225 stainless (frames, burn
 ## Spit and drive (proposal, modelled in Fusion)
 
 - Spit tube 30 x 30 x 2 mm. Calculated with 40 kg evenly distributed, simply supported over 1355 mm: approx. 2.2 mm deflection, approx. 35 MPa bending stress.
-- Left: drive shaft D20 in one flange bearing UFL004 (left side panel, locks the shaft lengthwise) and one cast iron bearing in the partition, socket (tube 35 x 35 x 2) welded to its end; the spit plugs in.
+- Left: drive shaft D20 in one flange bearing UFL004 (on the bearing carrier in the left frame, locks the shaft lengthwise) and one cast iron bearing in the partition, socket (tube 35 x 35 x 2) welded to its end; the spit plugs in.
 - Right: removable pin D20 through a grey cast iron flange bearing in the side panel into a turned plug in the spit tube, secured with a cross bolt. The pin slides in the bearing, which takes up the thermal expansion of the spit.
 - Spit bearings: two identical parts (partition and right side panel), milled in one piece from the cast iron bar in stock (approx. 20 x 40 x 250 mm). Rhombic flange 40 x 70 x 8 mm (right side: flange in the chamber; partition: flange in the motor compartment), boss D30 x 10 mm through the panel, bore 20.2 mm. Two M5 x 10 screws from the other side into M5 threads in the flange, 52 mm apart, one above and one below. Right flange not thicker than 8 mm, otherwise the spit cannot be removed. Partition boss not longer than 10 mm, otherwise it touches the drive socket. Rusts, so season or wipe with cooking oil after cleaning.
 - Lynch pin D4 through the pin, about 5 mm inside the bearing flange: keeps the spit from creeping out of the drive socket.
@@ -223,7 +227,7 @@ Rivets: approx. 270 pieces of 4 mm, of which approx. 225 stainless (frames, burn
 - To check on the real units: rim can carry the head at these points, no contact with valve, piezo or hose, reflector really tapers behind the rim (otherwise the upper screws do not lock the head).
 - Chain tension: slotted holes in the motor bracket, approx. +/- 6 mm.
 - Motor bracket: 3 layers of 2 mm sheet riveted together, 6 mm in total.
-- Chain guard: the closed motor compartment. Bottom sheet and control panel are screwed, not riveted. Ventilation slots are 5 mm wide.
+- Chain guard: the closed motor compartment. Bottom sheet, control panel and left cover are screwed, not riveted. Ventilation slots are 5 mm wide.
 - Never run the motor with a cover removed. Pull the mains plug first.
 
 ## Shopping list (draft)
@@ -235,7 +239,7 @@ Rivets: approx. 270 pieces of 4 mm, of which approx. 225 stainless (frames, burn
 | Stainless round bar D20 | 0.5 m | Drive shaft, removable pin | now |
 | Stainless round bar D30 | 0.1 m | Turned plug for spit tube and socket | now |
 | Stainless round bar D8 | 1.2 m | Fork prongs, cross bars, pin handle | now |
-| Flange bearing UFL004 (20 mm bore) | 1 | Drive shaft, left side panel | now |
+| Flange bearing UFL004 (20 mm bore) | 1 | Drive shaft, on the bearing carrier in the left frame | now |
 | Stainless pan head screws M5 x 10 | 4 | Two spit bearings (made from cast iron in stock) | now |
 | Lynch pin or spring cotter D4, stainless | 1 | Axial stop on the removable pin | now |
 | Stainless screws/nuts M6 and M8 | set | Bearings, clamps | now |
@@ -261,16 +265,19 @@ Rivets: approx. 270 pieces of 4 mm, of which approx. 225 stainless (frames, burn
 | Screws M6 x 45 with nuts, spacers 12 mm + 14 mm each | 4 | Motor bracket to partition, motor heat shield clamped between the spacers | after measuring the motor |
 | Levelling feet M8, plate 30 mm, stud approx. 65 mm, 2 nuts each | 6 | Below the rails | with housing |
 | Stainless pan head screws M4 x 25 with washers and nuts, spacers 12 mm | 2 | Front fixing of the motor heat shield | with housing |
-| Stainless screws M4 | 22 | 14 for the control panel, 8 for the bottom sheet; tap M4 into the 3 mm frames (3.3 mm core hole), clearance holes 4.5 mm in the sheets | with housing |
+| Stainless screws M4 | 33 | 14 for the control panel, 8 for the bottom sheet, 11 for the left cover (M4 x 8); tap M4 into the 3 mm frames (3.3 mm core hole), clearance holes 4.5 mm in the sheets | with housing |
 | Stainless screws M5 with lock nuts | 6 | Frames to rails | with housing |
 | Stainless countersunk screws M4 x 30, 90 degrees, with washers and all-metal lock nuts | 10 | Heat shield, plus 10 steel spacers 22 mm (10 mm outside, 4.5 mm bore) | with burner wall |
 | Steel sheet 1 mm, not galvanised | 1345 x 200 mm | Heat shield | with burner wall |
-| Stainless blind rivets 4 mm | approx. 240 | Frames (sheet + angle = 5 mm grip), burner wall and rear edges (4 mm grip) | with burner wall |
+| Stainless blind rivets 4 mm | approx. 210 | Frames (sheet + angle = 5 mm grip), burner wall and rear edges (4 mm grip) | with burner wall |
 | Aluminium blind rivets 4 mm | approx. 60 | Cool area; sheet + angle = 4 mm grip | with housing |
-| Bow handles, stainless, 160 mm hole spacing, M6 inside thread | 2 | Carrying handles, rated for at least 50 kg each | with housing |
-| Stainless screws M6 x 12 with washers | 4 | Carrying handles; check the length against the thread depth | with housing |
+| Folding chest handles, stainless, base 100 x 57 mm, 50 kg, set of 4 | 1 | Carrying handles, two per side | with housing |
+| Stainless pan head screws M5 x 16 | 8 | Lower handle screws; 4 lock nuts (right), 4 steel weld nuts M5 (left) | with housing |
+| Stainless blind rivets 4.8 mm | 8 | Upper handle holes (4.9 mm) | with housing |
+| Flat steel 60 x 3, 0.51 m, or strip from own steel sheet | 1 | Bearing carrier in the left frame | with housing |
+| Steel threaded rod M8 (not galvanised), 25 mm, with lock nuts | 2 | Welded bearing studs | with housing |
 | Rubber-sheathed mains cable 3 x 1.5 mm2 (H07RN-F) with earthed plug | 1 | Motor is supplied without cable | after measuring the motor |
-| Cable gland M20, heat-resistant | 1 | Strain relief on the left side panel | with housing |
+| Cable gland M20, heat-resistant | 1 | Strain relief in the rear panel | with housing |
 | Main switch, 230 V | 1 | Control panel | after measuring the motor |
 | Closed terminal box approx. 80 x 80 x 40 mm with terminals | 1 | Motor compartment | after measuring the motor |
 | Silicone-insulated wire 1.5 mm2, incl. green/yellow, ferrules, ring terminals, M6 earth stud with toothed washers | 1 set | Internal wiring and earthing | after measuring the motor |
