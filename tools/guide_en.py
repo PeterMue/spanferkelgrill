@@ -22,7 +22,7 @@ foot='''<svg viewBox="0 0 560 485" class="foot"><g stroke="#333" stroke-width="1
 <g font-size="14" fill="#222"><text x="350" y="40">Rail 3 mm, countersunk</text><text x="350" y="102">Countersunk screw M8 x 16</text><text x="350" y="172">Extension nut M8 x 40, top end</text><text x="350" y="190">countersunk to 10 mm as well</text><text x="350" y="254">Stud of the foot, M8</text><text x="350" y="314">Jam nut M8 (4 mm)</text><text x="350" y="416">Foot D25 x 20 mm, rubber or TPU</text></g>
 <g stroke="#d9480f" fill="none"><path d="M345 36L282 48M345 98L215 104M345 168L244 172M345 250L215 256M345 310L240 310M345 412L280 412"/></g></svg>'''
 steps=[
-step(1,"Weld the three frames","s1","steel angle 30 x 30 x 3, stainless angle 20 x 20 x 3, flat steel 60 x 3, 2 threaded rods M8",[
+step(1,"Weld the three frames","s1","steel angle 30 x 30 x 3, stainless angle 20 x 20 x 3, flat steel 60 x 4, 2 threaded rods M8",[
 "Cut the mitres from the frame table. All three frames share the same outside dimensions.",
 "Tack all frames flat on one template, compare both diagonals, then weld. The partition frame is the mirror image of the left frame.",
 "Weld the bearing carrier flush into the left frame at 240-300 mm height. Trim its rear upper corner to the slope.",
@@ -30,7 +30,7 @@ step(1,"Weld the three frames","s1","steel angle 30 x 30 x 3, stainless angle 20
 "Weld four M5 nuts to the inside of the lower left angle for the handle screws. Take the positions from the real handles.",
 "Grind all outer faces flush. Keep separate discs and brushes for the stainless frame.",
 "Prime and paint the two steel frames all round."],
-"<b>Measure first:</b> bearing UFL004 and handles. Only 3 mm clearance remains between bearing and large sprocket.",z("frL","frR","carrier")),
+"<b>Measure first:</b> bearing UFL004 and handles. Only 2 mm clearance remains between bearing and large sprocket: the bearing may be at most 26 mm high.",z("frL","frR","carrier")),
 step(2,"Rails, feet and base","s2","2 rails 50 x 30 x 3, 6 screws M5, 6 sets of feet, bottom sheet, side sheet",[
 "Check the GN containers first: the body may be at most 507 mm long. Only then cut and drill the rails.",
 "Countersink the six foot holes from above: 90 degrees, 16 mm at the top.",
@@ -48,17 +48,17 @@ step(3,"Panels","s3","partition, right side, rear panel, burner wall, outside an
 "Rivet the burner wall with its two outside angles. The leg of the upper angle points towards the burners.",
 "Leave the gap along the upper edge of the burner wall open: it is the hot gas vent.",
 "Seal the joint between partition and bottom sheet with food-safe high-temperature silicone."],
-"<b>Do not cut the burner wall</b> before the burners are measured and their use has been cleared.",z("part","sideR","rear","burner","angles")),
-step(4,"Bearings, motor and chain","s4","drive shaft, UFL004, cast iron bearing, motor heat shield, motor bracket, sprockets 15 / 45, chain 06B-1",[
+"<b>Before cutting the burner wall:</b> hold a cardboard template of one opening against the real burner. It must sit exactly on the reflector rim.",z("part","sideR","rear","burner","angles")),
+step(4,"Bearings, motor and chain","s4","drive shaft, UFL004, cast iron bearing, motor heat shield, motor bracket, sprockets 16 / 46, chain 06B-1",[
 "Fit the cast iron bearing to the partition, flange on the motor side, with two M6 x 10 screws.",
 "Fit the front screws of the motor heat shield and hang the sheet in with 12 mm spacers. It covers the bearing flange.",
 "Put the UFL004 onto the two studs of the bearing carrier from the inside and tighten the nuts.",
 "Push the drive shaft with its welded socket through the partition from the chamber side. Hold the large sprocket in place, slide the shaft through it and into the UFL004.",
 "Align the shaft, then tighten the sprocket and the set screws of the bearing.",
-"Screw the motor bracket to the partition with four M6 x 45 screws. The heat shield is clamped between the 12 and 14 mm spacers.",
+"Screw the motor bracket to the partition with four M6 x 55 screws. The heat shield is clamped between the 12 and 20 mm spacers.",
 "Mount motor and small sprocket, align both sprockets and lay on the chain (74 links).",
 "Tension the chain with the slotted holes and turn it by hand for a full revolution."],
-"<b>Measure first:</b> motor, gearbox bore and mounting holes. Bracket, stub shaft and sprocket bores depend on them.",z("bearing","shaft","bracket","mshield","small")),
+"<b>Check first:</b> fit the motor bracket to the real gearbox, then drill the holes in heat shield and partition.",z("bearing","shaft","bracket","mshield","small")),
 step(5,"Light and electrics","s5","lamp, glass ceramic pane, lamp plate, controller, switches, terminal box, cable gland M20",[
 "Clamp the glass pane behind the 60 mm window: four M4 x 35 screws, 6 mm sleeves, body washers, stove tape on both sides. Tighten only lightly.",
 "Set the lamp plate between two nuts on the same screws, 19 mm behind the glass, and clip in the lamp ring.",
@@ -68,13 +68,14 @@ step(5,"Light and electrics","s5","lamp, glass ceramic pane, lamp plate, control
 "Route heat-resistant wires along the rear panel and bottom, away from chain, sprockets and partition."],
 "<b>230 V:</b> there is no wiring diagram yet, it follows once the motor is here. Have a qualified electrician make or check the connection. Operate only through a 30 mA RCD.",z("part","lamp","panel","rear")),
 '<section class="step detail inl"><h2>Detail: chamber light</h2><img src="light.png"><p>Seen from the motor compartment. The glass keeps fat and hot air away from the lamp, the ring stays tiltable. Cut the 68 mm opening only when the lamp ring is on the bench, and turn the ring so that its spring clips clear the frame.</p></section>',
-step(6,"Burners and gas","s6","4 burners, retaining strips, 16 screws M5 x 25 with two nuts each",[
-"Rivet or screw the steel retaining strips to the chamber side of the burner wall. They stop the reflector rim.",
-"Insert each complete, unmodified head from the rear and rest it on its two lower adjusting screws.",
-"Turn in the two upper screws until they lock the head. Leave about 1 mm play for thermal expansion and secure every screw with its second nut.",
+step(6,"Burners and gas","s6","4 burners without grille, 16 screws M4 x 12 with lock nuts",[
+"Take the wire grille off each burner.",
+"Hold each burner from the rear centred on its opening, transfer the four grille holes to the burner wall and drill them 4.5 mm.",
+"Fix it from the chamber side with four M4 screws, nuts behind the reflector rim. Tighten only lightly so that the reflector can expand.",
+"Without the grille the ceramic plates are unprotected: do not touch them with meat, foil or tools.",
 "Check that nothing touches valve, piezo or hose and that the rear side stays open.",
 "Leave manifold, hoses and regulator to the gas specialist, including the leak test."],
-"<b>Not cleared yet:</b> the manual allows space heating only. Get the answers from Güde and a gas specialist first.",z("burner","small")),
+"<b>Not cleared yet:</b> the manual allows space heating only. Get the answers from Güde and a gas specialist first.",z("burner")),
 step(7,"Roof and heat shield","s7","roof, front hem, angles, steel sheet 1345 x 200 x 1, 10 screws M4 x 30",[
 "Rivet the front hem to its angles, then the roof to frames and angles. No rivets are countersunk.",
 "Countersink only the ten heat shield holes in the roof.",
@@ -107,9 +108,9 @@ page=f'''<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>Suckling Pi
 .warn{{border:1.5px solid #d9480f;background:#fff4ee;padding:3mm 4mm;margin:4mm 0;break-inside:avoid}}.step.inl{{break-before:auto;break-inside:avoid;margin-top:5mm;display:grid;grid-template-columns:1fr 1fr;column-gap:5mm}}.step.inl h2{{grid-column:1/3;font-size:12pt}}.step.inl img{{height:43mm;margin-bottom:0}}.foot{{width:100%;height:105mm;margin:4mm 0}}code{{font-size:9pt}}
 table{{border-collapse:collapse;width:100%;font-size:8.8pt;margin:2mm 0 4mm}}th{{text-align:left;border-bottom:1.5px solid #222;padding:1.2mm 2mm}}td{{border-bottom:1px solid #ddd;padding:1.2mm 2mm;vertical-align:top}}tr{{break-inside:avoid}}.shop th:nth-child(1){{width:46%}}.shop th:nth-child(2){{width:15%}}
 .check{{list-style:none;padding:0}}.check li{{padding-left:8mm;position:relative;margin-bottom:3mm}}.check li:before{{content:"";position:absolute;left:0;top:.6mm;width:4mm;height:4mm;border:1.3px solid #222}}{Z.CSS}.idx td{{padding:.9mm 2mm}}.step img[src='s5.png']{{height:80mm}}</style>
-<div class="cover"><img src="render.jpg"><h1>Suckling Pig Roaster</h1><p>Build guide with dimension drawings</p><div class="facts"><div><b>1517 x 570 x 530</b><span>mm, L x D x H, plus feet</span></div><div><b>max. 20 kg</b><span>Pig weight</span></div><div><b>4 burners</b><span>18 kW max., LPG</span></div><div><b>4-5.6 rpm</b><span>Spit speed</span></div></div><p style="font-size:9pt;margin:6mm 0 0">Status: 28 December 2026. Design stage, not built or tested yet.</p></div>
-<div class="first"><h1>Before you start</h1><div class="warn"><b>Two things are still open.</b> The burners are sold for space heating only, so their use in a roaster needs clearance. Burners, motor, controller, bearing, handles and lamp are modelled with assumed or seller dimensions: measure the real part before cutting anything that depends on it.<br><b>Use at your own risk.</b> This is a private, untested design. The author accepts no liability for errors in the design or for damage and injuries from building or using it.</div>
-<h3>What can be built when</h3>{tab([["Part","Can start","Waiting for"],["Spit, forks, cast iron bearings","now","material"],["Partition and right frame","now","steel stock approx. 4.2 m for both steel frames; stainless angle"],["Left frame with bearing carrier","after measuring","UFL004 bearing, handles"],["Rails","after measuring","GN containers"],["Motor bracket, sprockets, control panel","after measuring","motor and controller"],["Burner wall, retaining strips","last","clearance and real burners"]])}
+<div class="cover"><img src="render.jpg"><h1>Suckling Pig Roaster</h1><p>Build guide with dimension drawings</p><div class="facts"><div><b>1517 x 570 x 530</b><span>mm, L x D x H, plus feet</span></div><div><b>max. 20 kg</b><span>Pig weight</span></div><div><b>4 burners</b><span>18 kW max., LPG</span></div><div><b>4-5.9 rpm</b><span>Spit speed</span></div></div><p style="font-size:9pt;margin:6mm 0 0">Status: 30 December 2026. Design stage, not built or tested yet.</p></div>
+<div class="first"><h1>Before you start</h1><div class="warn"><b>Two things are still open.</b> The burners are sold for space heating only, so their use in a roaster needs clearance. Flange bearing, switches, handles and lamp are drawn with assumed or seller dimensions, and the motor bracket has not been tried on the gearbox. This concerns the sheets marked PRELIMINARY: measure the real part before cutting anything that depends on it.<br><b>Use at your own risk.</b> This is a private, untested design. The author accepts no liability for errors in the design or for damage and injuries from building or using it.</div>
+<h3>What can be built when</h3>{tab([["Part","Can start","Waiting for"],["Spit, forks, cast iron bearings","now","material"],["Partition and right frame","now","steel stock approx. 4.2 m for both steel frames; stainless angle"],["Left frame with bearing carrier","after measuring","UFL004 bearing, handles"],["Rails","now","check the GN containers: body at most 507 mm long"],["Motor bracket, lamp plate, control panel","after measuring","gearbox, lamp ring, switches"],["Burner wall","after the cardboard template","clearance and real burners"]])}
 <h3>Files that belong to this guide</h3><ul><li>Dimension drawings Z1 to Z{len(Z.S)}: in the appendix, A3 format</li><li><code>drawings/*.dxf</code>: flat parts 1:1 in mm</li><li><code>cad/spanferkelgrill_v2.f3d</code>: Fusion model</li><li><code>cad/print/tpu_foot.stl</code>: printable foot</li></ul>
 <h3>General rules</h3><ul><li>No galvanised parts in the hot area or in contact with food.</li><li>Rivet holes 4.1 mm. M4 core holes 3.3 mm in the frames, 4.5 mm clearance holes in the sheets.</li><li>Stainless rivets in the hot area, aluminium rivets are fine in the cool area.</li><li>Deburr all edges and remove chips before riveting.</li></ul></div>
 <div class="pg"><h1>Views</h1><p>With a pig on the spit. CAD model, piglet simplified.</p><img class="look" src="cover.png"><div class="views"><figure><img src="view_fr.png"><figcaption>Front right</figcaption></figure><figure><img src="view_rr.png"><figcaption>Rear right, burner side</figcaption></figure><figure><img src="view_rl.png"><figcaption>Rear left</figcaption></figure><figure><img src="view_front.png"><figcaption>Front</figcaption></figure><figure><img src="view_left.png"><figcaption>Left, motor end</figcaption></figure><figure><img src="view_top.png"><figcaption>Top</figcaption></figure></div></div>

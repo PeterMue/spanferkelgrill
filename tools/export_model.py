@@ -129,6 +129,6 @@ def run(_context: str):
     em = d.exportManager; print("f3d", em.execute(em.createFusionArchiveExportOptions("@ROOT@/tools/work/full.f3d")))
     print({k:(len(v["lines"]),len(v["holes"])) for k,v in out.items()})
     A = []
-    for b in list(C["Housing"].bRepBodies)+list(C["Burner cradle (preliminary)"].bRepBodies):
+    for b in list(C["Housing"].bRepBodies)+list(C["Burner mounting"].bRepBodies):
         if b.name.startswith(("Angle","Stiffener","Hold-down")): A.append((b.name, round(max(e.length for e in b.edges if isinstance(e.geometry, adsk.core.Line3D))*10,1)))
     json.dump(A, open("@ROOT@/tools/work/angles.json","w")); print("ANGLES", A)

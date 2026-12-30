@@ -20,5 +20,6 @@ for step in "$@"; do echo "== $step"; case $step in
   render) part export_mesh.py; $BLENDER -b --factory-startup --python-exit-code 1 -P $T/render.py -- 2100 1600 110 $R/cad/views/rendering.jpg 120 forest .42 2>&1 | grep -E 'Error|DONE';;
   guides) cp $R/cad/views/rendering.jpg $W/guide/render.jpg; python3 -B $T/guide_en.py; python3 -B $T/guide_de.py
     pdf $W/guide/guide_en.html $R/Guide_EN.pdf; pdf $W/guide/guide_de.html $R/Guide_DE.pdf;;
+  bearings) python3 -B $T/setup_bearings.py; pdf $W/guide/bearings.html $R/cam/Einrichteblatt_Gusslager.pdf;;
   *) echo "unknown step: $step"; exit 1;;
 esac; done

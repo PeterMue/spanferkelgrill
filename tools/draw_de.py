@@ -40,7 +40,7 @@ def flat(key,extra="",maxs=2,up=0,slotdim=False):
     for l in L:
         n=math.hypot(l[2]-l[0],l[3]-l[1])
         for p in ((l[0],l[1]),(l[2],l[3])): vl[(round(p[0],1),round(p[1],1))].append(n)
-    vs=[p for p,n in vl.items() if max(n)>=4.5]
+    vs=[p for p,n in vl.items() if max(n)>=5.5]  # skips the 12 facets of a corner arc
     for ax in (0,1):
         q={}
         for p in vs: q.setdefault(round(p[ax],1),[K,p[1-ax]]); q[round(p[ax],1)][1]=min(q[round(p[ax],1)][1],p[1-ax])
@@ -84,9 +84,9 @@ def frame(ox,oy,s,off,name,carrier=False,th=()):
     return o+T(X(285),Y(0)+18,name,z=3.6,b='font-weight="bold"')
 Lp=lambda x,y,w,h,t:Pg([(x,y),(x+t,y),(x+t,y+h-t),(x+w,y+h-t),(x+w,y+h),(x,y+h)],"#dfe3e7")
 cov=[(12,71),(12,246),(12,421),(67,518),(190,518),(313,518),(418,465),(521,341),(558,64),(558,236),(285,12)]
-sheet("frL","Rahmen links mit Lagerträger","Stahlwinkel 30 x 30 x 3, Flachstahl 60 x 3",1,scale="1:3",svg=frame(60,188,1/3,30,"Ansicht von innen, vorne = links",True,cov)+Lp(300,40,30,30,3)+HD(300,330,78,"30",71,71)+VD(40,70,292,"30",299,299)+T(315,88,"Winkel 1:1",z=3.2)+T(290,108,"Rote Punkte: Kernloch 3,3 mm, Gewinde M4",a="start",c=RD)+T(290,113,"(Lage siehe Blatt Deckel links)",a="start",c=RD),note="Alle fünf Stäbe außen auf Länge und Gehrung sägen, flach auf einer Schablone heften, Diagonalen prüfen, schweißen. Lagerträger und M8-Bolzen außen bündig schleifen. Lochbild 71 mm am gekauften Lager prüfen. Vier M5-Muttern innen unten anschweißen, Lage siehe Blatt Deckel links (Ø5,5).")
+sheet("frL","Rahmen links mit Lagerträger","Stahlwinkel 30 x 30 x 3, Flachstahl 60 x 4",1,scale="1:3",svg=frame(60,188,1/3,30,"Ansicht von innen, vorne = links",True,cov)+Lp(300,40,30,30,3)+HD(300,330,78,"30",71,71)+VD(40,70,292,"30",299,299)+T(315,88,"Winkel 1:1",z=3.2)+T(290,108,"Rote Punkte: Kernloch 3,3 mm, Gewinde M4",a="start",c=RD)+T(290,113,"(Lage siehe Blatt Deckel links)",a="start",c=RD),note="Alle fünf Stäbe außen auf Länge und Gehrung sägen, flach auf einer Schablone heften, Diagonalen prüfen, schweißen. Lagerträger und M8-Bolzen außen bündig schleifen. Lochbild 71 mm am gekauften Lager prüfen. Vier M5-Muttern innen unten anschweißen, Lage siehe Blatt Deckel links (Ø5,5).")
 sheet("frR","Rahmen Trennwand und rechts","Stahlwinkel 30 x 30 x 3 / VA-Winkel 20 x 20 x 3","je 1",scale="1:3,5",svg=frame(24,184,1/3.5,30,"Trennwand, Stahl 30 x 30 x 3")+frame(222,184,1/3.5,20,"Garraum rechts, VA 20 x 20 x 3"),note="Die Zeichnung zeigt beide Rahmen von rechts gesehen. Der Rahmen der Trennwand ist das Spiegelbild des linken Rahmens: Die anliegende Fläche zeigt zum Garraum. Nietlöcher nach dem Schweißen von den Blechen übertragen.")
-sheet("carrier","Lagerträger","Stahl 3 mm",1,"Bearing carrier","Bündig in den linken Rahmen schweißen. "+VOR+"zwei Löcher Ø8 im Abstand 71 mm erst am gekauften Lager UFL004 prüfen.","bearing_carrier.dxf")
+sheet("carrier","Lagerträger","Stahl 4 mm",1,"Bearing carrier","Bündig in den linken Rahmen schweißen. "+VOR+"zwei Löcher Ø8 im Abstand 71 mm erst am gekauften Lager UFL004 prüfen.","bearing_carrier.dxf")
 def railx(y): return Lp(300,y,30,50,3).replace("polygon points","polygon points") 
 prof=Pg([(186,30),(216,30),(216,33),(189,33),(189,80),(186,80)],"#dfe3e7")+HD(186,216,24,"30",29,29)+VD(30,80,178,"50",185,185)+T(201,90,"Profil 1:1, Wandstärke 3",z=3.2)+Pg([(262,30),(276,30),(279,33),(262,33)],"#dfe3e7")+Pg([(292,30),(306,30),(306,33),(289,33)],"#dfe3e7")+HD(276,292,24,"Ø16",29,29)+HD(279,289,42,"Ø10",34,34)+T(284,52,"Fußloch 90° gesenkt, 1:1",z=3.2)
 RN="Vor dem Bohren einen GN-Behälter nachmessen (Korpus höchstens 507 mm lang). Die drei Löcher bei x = 79, 757,5 und 1456 mm von oben für M8 senken."
@@ -97,7 +97,7 @@ sheet("sidesh","Randblech rechts",AL,1,"Side sheet right","Von unten an den rech
 sheet("part","Trennwand",AL,1,"Partition","Ansicht von rechts (Garraum), vorne = links. "+VOR+"Fenster 60 mm und vier Löcher Ø4,3 gehören zur Lampe.","partition.dxf")
 sheet("sideR","Seitenblech rechts",AL,1,"Side right","Ansicht von außen, vorne = links. "+VOR+"Ø5,5 und Ø4,9 gehören zu den Klappgriffen, erst am echten Griff prüfen.","side_right.dxf")
 sheet("rear","Rückwand",AL,1,"Rear panel","Ansicht von vorne, Motorraum = links. "+VOR+"Kabelverschraubung, Erdungsbolzen und Klemmdose am Motorende.","rear.dxf")
-sheet("burner","Brennerwand",AL,1,"Burner wall",VOR+"<b>nicht zuschneiden</b>, bevor die Strahler gemessen sind und ihr Einsatz geklärt ist. Ansicht von vorne, Motorraum = links.","burner_wall.dxf")
+sheet("burner","Brennerwand",AL,1,"Burner wall","Ansicht von vorne, Motorraum = links. Vier Ausschnitte 272 x 217 mm, Ecken R41. Die 16 Löcher Ø4,5 der Strahler nicht nach Maß bohren, sondern von den Gitterlöchern der echten Reflektoren übertragen.","burner_wall.dxf")
 def bars():
     o=Lp(40,40,20,20,2)+HD(40,60,34,"20",39,39)+VD(40,60,33,"20",39,39)+T(50,72,"Aluwinkel 20 x 20 x 2, 1:1",z=3.2); y=95
     for i,(n,l) in enumerate((("Außenwinkel Rückwand oben",1517),("Außenwinkel Brennerwand unten",1517),("Außenwinkel Brennerwand oben",1517),("Dachwinkel hinten, innen",1333),("Winkel Vorderblende, Garraum",1333),("Winkel Vorderblende, Motorraum",94))): o+=Re(110,y,l/6,3.4,"#dfe3e7")+HD(110,110+l/6,y-2.5,f(l))+T(105,y+2.8,f"{i+1}  {n}","end",z=3.1); y+=18
@@ -112,13 +112,13 @@ def shaft():
     a,b=80,80; o=Re(a,b-10,174,20,"#dfe3e7")+Re(a+164,b-17.5,55,35,"none")+Re(a+164,b-15.5,10,31,"#c9d3dd")+Ln(a+174,b-15.5,a+219,b-15.5,.25)+Ln(a+174,b+15.5,a+219,b+15.5,.25)+Re(a+164,b-10,10,20,"#dfe3e7")
     o+=CL(a-6,b,a+226,b)+HD(a,a+174,b+30,"174",b+11,b+18)+HD(a+164,a+219,b-26,"55",b-18,b-18)+HD(a+164,a+174,b-34,"10",b-18,b-16)+HD(a+174,a+219,b+38,"45 Stecktiefe",b+16,b+18)+HD(a,a+219,b+48,"219",b+11,b+18)+VD(b-10,b+10,a-10,"Ø20",a-1,a-1)+LD(a+169,b-12,a+130,b-45,"Scheibe 10 dick, Bohrung Ø20, rundum schweißen","end")
     c,e=330,170; o+=Re(c-17.5,e-17.5,35,35,"#dfe3e7")+Re(c-15.5,e-15.5,31,31,"#fff")+HD(c-17.5,c+17.5,e-25,"35",e-18,e-18)+HD(c-15.5,c+15.5,e+27,"31",e+16,e+16)+T(c,e+37,"Hülse von rechts",z=3.4)
-    for x1,x2,n in ((0,25,"Lager UFL004"),(28,53.3,"Kettenrad 45 Z"),(144,162,"Gusslager")): o+=Re(a+x1,150,x2-x1,14,"#f0f2f4",.25)+T(a+(x1+x2)/2,170,n,z=2.7)
-    return o+T(a+85,144,"Sitze auf der Welle, von links gemessen: 0-25 / 28-53,3 / 144-162",z=2.9)
+    for x1,x2,n in ((0,26,"Lager UFL004"),(28,53,"Kettenrad 46 Z"),(144,162,"Gusslager")): o+=Re(a+x1,150,x2-x1,14,"#f0f2f4",.25)+T(a+(x1+x2)/2,170,n,z=2.7)
+    return o+T(a+85,144,"Sitze auf der Welle, von links gemessen: 0-26 / 28-53 / 144-162",z=2.9)
 sheet("shaft","Antriebswelle mit Hülse","1.4301: Rundstahl D20, Vierkantrohr 35 x 35 x 2, Scheibe aus D30",1,scale="1:1",svg=shaft(),note="Vor dem Zuschneiden prüfen, ob das Spießrohr leicht in die Hülse gleitet (Schweißnaht innen entgraten). Hülse genau rund zur Welle ausrichten. Passfedernut oder Klemmung passend zum gekauften Kettenrad.")
-sheet("bracket","Motorhalter",AL,"3 Lagen","Motor bracket (preliminary)",VOR+"erst nach dem Messen des Motors fertigen, die Löcher für das Getriebe fehlen noch. Drei Lagen vernieten, zusammen 6 mm. Langlöcher spannen die Kette (±6 mm).","motor_bracket.dxf",maxs=1)
-sheet("mshield","Hitzeschutzblech Motor",AL,1,"Motor heat shield",VOR+"die vier Löcher Ø6,4 hängen vom echten Motorhalter ab.","motor_heat_shield.dxf")
+sheet("bracket","Motorhalter",AL,"3 Lagen","Motor bracket (preliminary)",VOR+"vor dem Bohren am echten Getriebe anhalten: vier Löcher Ø6,6 (Abstand 64,5 mm), Loch Ø56 für den Ring. Aussparung unten für den Motorflansch. Drei Lagen vernieten, zusammen 6 mm; Nieten versenken. Getriebe mit vier M6 x 16 anschrauben. Langlöcher spannen die Kette (±6 mm).","motor_bracket.dxf",maxs=1)
+sheet("mshield","Hitzeschutzblech Motor",AL,1,"Motor heat shield",VOR+"die vier Löcher Ø6,4 erst bohren, wenn der Motorhalter am Getriebe passt.","motor_heat_shield.dxf")
 sheet("lamp","Lampenblech",AL,1,"Lamp plate",VOR+"Ausschnitt 68 mm muss zum gekauften Einbauring passen.","lamp_plate.dxf",maxs=1)
-sheet("panel","Bedienblende",AL,1,"Control panel",VOR+"Ausschnitte erst nach dem Messen von Regler und Schaltern. Die 14 Löcher Ø4,1 für die M4-Schrauben auf 4,5 mm aufbohren.","control_panel.dxf")
+sheet("panel","Bedienblende",AL,1,"Control panel",VOR+"Reglerausschnitt 54 x 82 passt zum gemessenen Regler (Kasten 52 x 80), Ecken scharf ausfeilen. Die zwei Löcher Ø3,5 sind für M3. Die beiden Schalterausschnitte erst schneiden, wenn die Schalter da sind. Die 14 Löcher Ø4,1 für die M4-Schrauben auf 4,5 mm aufbohren.","control_panel.dxf")
 sheet("top","Dach",AL,1,"Top","Ansicht von oben, vorne = unten. Nur die zehn Löcher Ø4,5 von oben 90° auf 7,9 mm senken (M4), Nietlöcher nicht senken.","top.dxf")
 sheet("hem","Vorderblende",AL,1,"Front hem","Ansicht von vorne, Motorraum = links.","front_hem.dxf")
 P["HS"]={"lines":[[0,0,1345,0],[1345,0,1345,200],[1345,200,0,200],[0,200,0,0]],"holes":[[55+308.75*i,y,7] for i in range(5) for y in (20,160)]}
@@ -147,15 +147,13 @@ def fork():
 sheet("fork","Fleischgabel","1.4301: Vierkantrohr 35 x 35 x 2, Rundstahl D8",2,scale="1:1",svg=fork(),note="Zinkenspitzen schlank anschleifen. Eine Gabel wird auf dem Spieß umgedreht montiert, damit beide Spitzen zueinander zeigen. Klemmung mit Schraube M8.")
 def small():
     o=""; y=40
-    for x,l,h,q in ((40,52,26,"6 Stück"),(120,27,8,"2 Stück, links")): o+=Re(x,y,l,18,"#dfe3e7")+Ci(x+h,y+9,2.15,RD)+HD(x,x+l,y-6,str(l),y-1,y-1)+HD(x,x+h,y+26,str(h),y+19,y+12)+VD(y,y+18,x+l+8,"18",x+l+1,x+l+1)+T(x+l/2,y+36,q,z=3)
-    o+=Re(180,y,19,18,"#dfe3e7")+HD(180,199,y-6,"19",y-1,y-1)+T(190,y+36,"2 Stück, rechts anschweißen",z=3)+T(110,y+46,"Haltestreifen Strahler, VA 1,5 mm, Loch Ø4,3",z=3.6,b='font-weight="bold"')
     x=250; o+=Re(x,y+12,64,5,"#dfe3e7")+"".join(Re(x+q-3,y-14,6,46,"#c9d3dd",.3) for q in (7,57))+HD(x+7,x+57,y-20,"50",y-15,y-15)+HD(x,x+64,y+40,"64",y+18,y+18)+T(x+32,y+50,"Rückenbügel (2x): Flach 64 x 10 x 5",z=3.4,b='font-weight="bold"')+T(x+32,y+55,"mit zwei Gewindestangen M6 x 150, Löcher Ø6,4 (gekürzt gezeichnet)",z=2.8)
     y=120; o+=T(110,y-8,"Distanzhülsen",z=3.6,b='font-weight="bold"')
-    for i,(q,da,di,l,n) in enumerate(((10,"10","4,5",22,"Hitzeschutzblech Dach (Stahl)"),(4,"14","6,4",12,"Motorhalter, Wandseite"),(4,"14","6,4",14,"Motorhalter, Motorseite"),(2,"10","4,3",12,"Hitzeschutz Motor, vorne"),(4,"7","4,3",6,"Scheibe der Lampe"))):
+    for i,(q,da,di,l,n) in enumerate(((10,"10","4,5",22,"Hitzeschutzblech Dach (Stahl)"),(4,"14","6,4",12,"Motorhalter, Wandseite"),(4,"14","6,4",20,"Motorhalter, Motorseite"),(2,"10","4,3",12,"Hitzeschutz Motor, vorne"),(4,"7","4,3",6,"Scheibe der Lampe"))):
         d=float(da); yy=y+i*17; o+=Re(40,yy,l,d,"#dfe3e7")+CL(36,yy+d/2,44+l,yy+d/2)+T(72,yy+d/2+1,f"{q}x  Ø{da} außen, Ø{di} innen, {l} lang: {n}","start",z=3.1)
-    a,b=230,140; o+=Re(a,b-7,96,14,"#dfe3e7")+CL(a-5,b,a+101,b)+HD(a,a+96,b+16,"96",b+8,b+8)+VD(b-7,b+7,a-10,"Ø14",a-1,a-1)+T(a+48,b+27,"Motorwelle, Rundstahl D14 (vorläufig)",z=3.6,b='font-weight="bold"')+T(a+48,b+33,"Länge und Passfeder erst nach dem Messen des Motors",z=2.9)
+    a,b=230,140; o+=Re(a,b-7,89,14,"#dfe3e7")+CL(a-5,b,a+94,b)+HD(a,a+89,b+16,"89",b+8,b+8)+VD(b-7,b+7,a-10,"Ø14",a-1,a-1)+T(a+48,b+27,"Motorwelle, Rundstahl D14",z=3.6,b='font-weight="bold"')+T(a+48,b+33,"Nut 5 mm; Gewinde M5 im rechten Ende für Scheibe und Schraube",z=2.9)
     return o
-sheet("small","Kleinteile","siehe Zeichnung","siehe Zeichnung",scale="1:1",svg=small(),note="Haltestreifen erst fertigen, wenn die Strahler gemessen sind. Verlängerungsmuttern der Füße oben 90° auf 10 mm senken.")
+sheet("small","Kleinteile","siehe Zeichnung","siehe Zeichnung",scale="1:1",svg=small(),note="Verlängerungsmuttern der Füße oben 90° auf 10 mm senken.")
 def vents(X,Y,s,SL): # dimensions of the side vents, turned parallel to the slope: u along it from the lower corner, v away from it
     g=math.hypot(190,230); su,cu=190/g,230/g; loc=lambda x,y:(-(570-x)*su-(y-300)*cu,(570-x)*cu-(y-300)*su)
     q=sorted((loc(*z[:2])+loc(*z[2:4]) for z in SL),key=lambda t:t[1]); assert len(q)==12
@@ -169,7 +167,7 @@ sheet("cover","Deckel links (abnehmbar)",AL,1,"Side left","Ansicht von innen, vo
 NR={s[0]:i+1 for i,s in enumerate(S)}
 def html():
     o=""
-    for i,(k,t,mat,q,sn,sv,note,lg,dxf) in enumerate(S): o+=f'<section class="a3"><svg viewBox="0 0 {VW} {VH}" font-family="Helvetica,Arial">{sv}</svg><div class="info"><div class="notes">{f"<p>{lg}</p>" if lg else ""}<p>{note}</p>{f"<p class=g>{ORD}</p>" if dxf or k=="hshield" else ""}</div><table class="tb"><tr><td colspan="3"><span>Bauteil</span><b>{t}</b></td><td><span>Blatt</span><b>Z{i+1} / {len(S)}</b></td></tr><tr><td><span>Werkstoff</span>{mat}</td><td><span>Anzahl</span>{q}</td><td><span>Maßstab</span>{sn}</td><td><span>DXF</span>{dxf or "-"}</td></tr><tr><td colspan="4"><span>Spanferkelgrill, Stand 28.12.2026. Alle Maße in mm. Maßstab gilt für A3 bei 100 % Druckgröße.</span></td></tr></table></div></section>'
+    for i,(k,t,mat,q,sn,sv,note,lg,dxf) in enumerate(S): o+=f'<section class="a3"><svg viewBox="0 0 {VW} {VH}" font-family="Helvetica,Arial">{sv}</svg><div class="info"><div class="notes">{f"<p>{lg}</p>" if lg else ""}<p>{note}</p>{f"<p class=g>{ORD}</p>" if dxf or k=="hshield" else ""}</div><table class="tb"><tr><td colspan="3"><span>Bauteil</span><b>{t}</b></td><td><span>Blatt</span><b>Z{i+1} / {len(S)}</b></td></tr><tr><td><span>Werkstoff</span>{mat}</td><td><span>Anzahl</span>{q}</td><td><span>Maßstab</span>{sn}</td><td><span>DXF</span>{dxf or "-"}</td></tr><tr><td colspan="4"><span>Spanferkelgrill, Stand 30.12.2026. Alle Maße in mm. Maßstab gilt für A3 bei 100 % Druckgröße.</span></td></tr></table></div></section>'
     return o
 CSS='@page a3{size:A3 landscape;margin:10mm 12mm 14mm}.a3{page:a3;break-before:page;height:270mm;display:flex;flex-direction:column}.a3 svg{width:396mm;height:214mm;display:block}.info{display:flex;gap:8mm;margin-top:auto;align-items:flex-end}.notes{flex:1;font-size:10pt}.notes p{margin:1mm 0}.g{color:#666;font-size:8.5pt}.v{color:#c0260a}table.tb{width:190mm;margin:0;border:1.5px solid #111;font-size:9.5pt}.tb td{border:1px solid #111;padding:1.3mm 2mm}.tb span{display:block;font-size:7pt;color:#666}.tb b{font-size:12pt}'
 if __name__=="__main__":

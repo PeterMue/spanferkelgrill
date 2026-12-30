@@ -10,7 +10,7 @@ A self-built tabletop roaster for a suckling pig of up to 20 kg. Four gas infrar
 > - **Not built, not tested, not certified.** Nobody has verified the design, the calculations or the drawings. They may contain errors.
 > - **The gas burners are not approved for this use.** The manufacturer sells them for space heating only and does not allow modifications. Do not build the burner wall or operate the burners in this housing unless the manufacturer and a qualified gas specialist have cleared it.
 > - **Gas and 230 V work belongs in qualified hands.** The gas system must be specified and leak-tested by a gas specialist, and the electrical connection made or checked by an electrician. There is no wiring diagram yet.
-> - **Many dimensions are assumptions.** Burners, motor, controller, bearing, handles and lamp have not been measured. Measure the real parts before cutting anything that depends on them.
+> - **Many dimensions are assumptions.** Flange bearing, switches, handles and lamp have not been measured, the motor bracket has not been tried on the real gearbox. Measure the real parts before cutting anything that depends on them.
 >
 > **No liability:** everything in this repository is provided as is, without any warranty. I take no responsibility for failures of the design, or for any damage, injury or loss that results from building, modifying or using it. If you use any of it, you do so entirely at your own risk and are responsible for checking it yourself and for complying with the rules that apply where you live.
 
@@ -21,7 +21,7 @@ A self-built tabletop roaster for a suckling pig of up to 20 kg. Four gas infrar
 | Size (L x D x H) | 1517 x 570 x 530 mm, plus feet |
 | Pig | Max. 20 kg, for approx. 20 guests |
 | Heat | 4 infrared burners Güde GHS 4200, LPG 50 mbar, max. 18 kW and approx. 1.3 kg gas per hour in total |
-| Drive | Worm gear motor 120 W with speed control, chain stage 15:45, spit at 4-5.6 rpm |
+| Drive | Worm gear motor 120 W with speed control, chain stage 16:46, spit at 4-5.9 rpm |
 | Spit | Stainless square tube 30 x 30 x 2 mm, removable |
 | Fat trays | 4 stainless GN 1/1-40 containers |
 | Placement | On a table, outdoors only |
@@ -40,7 +40,7 @@ A self-built tabletop roaster for a suckling pig of up to 20 kg. Four gas infrar
 | [cad/spanferkelgrill_v2.step](cad/spanferkelgrill_v2.step) | The same model as STEP for other CAD programs |
 | [cad/print/tpu_foot.stl](cad/print/tpu_foot.stl) | Foot for 3D printing in TPU |
 | [cad/views/](cad/views/) | Pictures of the model |
-| [cam/](cam/) | LinuxCNC programs for the cast iron spit bearings. Simulated only, not run on a machine: check tools, zero point and clamping yourself |
+| [cam/](cam/) | LinuxCNC programs and setup sheet (German) for the cast iron spit bearings. Both parts were milled with them on the author's machine on 2026-12-29 and are within tolerance. On another machine check tools, zero point and clamping yourself |
 | [tools/](tools/) | Scripts that generate drawings, pictures and guides |
 
 ## Views
@@ -56,7 +56,7 @@ The piglet is only a simplified shape.
 ## How it works
 
 - **Housing:** three welded frames carry the aluminium panels, which are riveted on. The two outer frames and the partition frame stand on two aluminium angle rails with six adjustable feet.
-- **Heat:** the burners stay complete and unmodified. They sit in the rear wall between adjusting screws, with their backs open to the air. Hot gas leaves through a gap along the upper edge of the burner wall. A steel heat shield protects the roof.
+- **Heat:** the wire grilles of the burners are removed. The reflector rims lie against the rear of the burner wall and are screwed on through the former grille holes, with the backs of the burners open to the air. Hot gas leaves through a gap along the upper edge of the burner wall. A steel heat shield protects the roof.
 - **Drive:** motor, chain, controller and electrics are in a separate compartment on the left. An aluminium heat shield with an air gap covers the motor side of the partition.
 - **Spit:** it plugs into a socket on the drive shaft. On the right, a removable pin holds it in a cast iron bearing that also takes up the thermal expansion.
 - **Fat:** four GN containers hang between the rails and can be lifted out.
@@ -77,7 +77,7 @@ This is the short version. The [build guide](Guide_EN.pdf) contains all details 
 | Left frame with bearing carrier | after measuring | UFL004 bearing, handles |
 | Rails | after measuring | GN containers |
 | Motor bracket, sprockets, control panel | after measuring | motor and controller |
-| Burner wall, retaining strips | last | clearance and real burners |
+| Burner wall | last | clearance and real burners |
 
 The [cutting plan](REQUIREMENTS.md#cutting-plan-2-sheets-of-2000-x-1000-mm-flat-parts-3-mm-kerf) needs two aluminium sheets of 2000 x 1000 mm. The [shopping list](REQUIREMENTS.md#shopping-list-draft) shows when to buy which part.
 
@@ -104,7 +104,7 @@ Screw the frames onto the two rails and check the clear width of 509.5 mm for th
 
 ![Panels](cad/views/steps/s3.jpg)
 
-Rivet the partition, right side, rear panel and burner wall to frames and angles. Keep the vent gap at the upper edge of the burner wall open. Do not cut the burner wall before the burners are cleared and measured.
+Rivet the partition, right side, rear panel and burner wall to frames and angles. Keep the vent gap at the upper edge of the burner wall open. Compare the burner wall with your real burners before cutting it.
 
 ### 4. Bearings, motor and chain
 
@@ -122,7 +122,7 @@ Clamp the glass pane lightly between sealing tape, with the lamp plate behind it
 
 ![Burners](cad/views/steps/s6.jpg)
 
-Each burner stands on two adjusting screws and is locked by two more from above, with approx. 1 mm play for thermal expansion. Manifold, hoses, regulator and leak test are a job for a gas specialist.
+Remove the wire grille, hold each burner against the rear of the burner wall and fix it with four M4 screws through the former grille holes. Tighten only lightly so that the reflector can expand. Manifold, hoses, regulator and leak test are a job for a gas specialist.
 
 ### 7. Roof and heat shield
 

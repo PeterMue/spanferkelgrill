@@ -103,5 +103,8 @@ def health(d):
 def run(_context: str):
     d = design(); p = d.userParameters.itemByName("burner_w"); C = {c.name: c for c in d.allComponents}
     top = lambda: round(next(b for b in C["Housing"].bRepBodies if b.name == "Top").boundingBox.maxPoint.x*10,1)
-    for v in ("305 mm","295 mm"):
-        p.expression = v; health(d); print(v, "top length", top())
+    old = p.expression
+    try:
+        for v in (f"{old} + 10 mm", old):
+            p.expression = v; health(d); print(v, "top length", top())
+    finally: p.expression = old

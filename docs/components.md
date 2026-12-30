@@ -15,8 +15,8 @@ Links: [manual (PDF, manufacturer)](https://www.guede.com/sys/dl/17306_ml.pdf)
 | Ignition | Piezo; hold the control for 15-20 s after ignition |
 | Flame failure device | Yes (safety valve) |
 | Size (L x W x H) | 320 x 230 x 380 mm, apparently including bottle bracket |
-| Heating head only | Not stated. Estimate from manual photos: reflector approx. 295 x 235 mm, plus valve protruding at the side to approx. 320 mm. To be measured |
-| Depth of heating head | Not stated; model uses 110 mm (retailer data). To be measured |
+| Heating head only | Reflector approx. 290 x 230 mm (photo), rim 9 x 3.5 mm, gas thread 30 mm beyond the rim (measured) |
+| Depth of heating head | Approx. 98 mm (photo); model still uses 110 mm |
 | Weight | 1.95 kg net |
 
 Restrictions in the manual:
@@ -39,8 +39,8 @@ Links: [vendor page (Amazon)](https://www.amazon.de/dp/B0GSPDY152)
 | Motor speed | 90-1350 rpm at 50 Hz |
 | Gear ratio | 1:80 worm gear, i.e. approx. 1.1-16.9 rpm at the output |
 | Rated torque | 25 Nm |
-| Output | 14 mm bore |
-| Motor size | 90 x 90 x 250 mm (seller states 1-3 cm tolerance; to be measured) |
-| Controller size | 60 x 100 x 90 mm |
+| Output (measured) | 14 mm bore, 5 mm keyway, sleeve 63 mm long, four M6 threads 12 mm deep, 64.5 mm apart |
+| Motor size | 90 x 90 mm, 219 mm from bore centre to fan grille (measured) |
+| Controller (measured 2026-12-30) | Front plate approx. 60 x 100 mm, body behind it 52 x 80 mm, two holes 3.8 mm, 90 mm apart; depth approx. 87 mm plus 10 mm terminals (read from a photo) |
 | Supplied without | Mains cable |
 | Continuous load | Seller: do not run below 70 % speed under load, i.e. approx. 12 rpm at the output |

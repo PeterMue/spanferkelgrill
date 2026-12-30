@@ -7,7 +7,7 @@ def hull(dx): # flange: hull of D40 in the middle and D18 at +-26, signed distan
     x=abs(XX-dx); y=abs(YY); s=11/26; c=math.sqrt(1-s*s); t=(x*c-y*s)  # position along the common tangent
     return np.where(t<=0,np.hypot(x,y)-20,np.where(t>=26*c,np.hypot(x-26,y)-9,x*s+y*c-20))
 P=[(hull(d),np.hypot(XX-d,YY),np.minimum(np.hypot(XX-d-26,YY),np.hypot(XX-d+26,YY))) for d in (0,)]
-tools={27:(4,0),29:(3,0),10:(2,45)}; bad=0
+tools={27:(4,0),10:(2,45)}; bad=0
 for k in range(1,4):
     pos=[0,0,60.]; tl=None; mode=0; cyc=None; pts=[]; S=0
     for ln in open(f"{ROOT}cam/100{k}.ngc"):

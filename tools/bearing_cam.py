@@ -34,8 +34,8 @@ def run(_context: str):
     def tool(lib, idx, nr, dia):
         t = TL.toolLibraryAtURL(adsk.core.URL.create("cloud://"+lib)).item(idx); assert abs(t.parameters.itemByName("tool_diameter").value.value*10-dia) < 1e-6
         t.parameters.itemByName("tool_number").expression = str(nr); return t
-    T = {27: tool("Garant",0,27,8), 29: tool("Garant",4,29,6), 10: tool("mill",14,10,4)}
-    cut = {27:(3200,800,300), 29:(3200,450,300), 10:(3200,300,100)}
+    T = {27: tool("Garant",0,27,8), 10: tool("mill",14,10,4)}
+    cut = {27:(3200,800,300), 10:(3200,300,100)}
     near = lambda a, b: abs(a-b) < 1e-4
     cyl = lambda b, d: [f for f in b.faces if isinstance(f.geometry, adsk.core.Cylinder) and near(f.geometry.radius*20, d)]
     def circ(b, d, z): return next(e for e in b.edges if isinstance(e.geometry, adsk.core.Circle3D) and near(e.geometry.radius*20, d) and near(e.geometry.center.x, X0+z/10))
@@ -67,12 +67,12 @@ def run(_context: str):
     op("adaptive", "1 Rough outside", 27, area, **box, optimalLoad="0.8 mm", maximumStepdown="11 mm", fineStepdown="11 mm", stockToLeave="0.3 mm", verticalStockToLeave="0.3 mm", machineCavities="false", bottomHeight_mode=sb, bottomHeight_offset="-0.2 mm")
     op("horizontal", "2 Finish boss top and flange", 27, area, **box, bottomHeight_mode=sb, bottomHeight_offset="8 mm", useStockToLeave="true", stockToLeave="0.3 mm", verticalStockToLeave="0 mm")
     op("adaptive2d", "3 Rough bore", 27, {"pockets": ("chain", [[circ(b,20.2,0)] for b in parts])}, **H(18.5, -0.5), optimalLoad="0.8 mm", doMultipleDepths="true", maximumStepdown="6 mm", fineStepdown="6 mm", stockToLeave="0.3 mm", verticalStockToLeave="0 mm", helicalRampDiameter="7 mm")
-    op("contour2d", "4 Finish boss D30", 29, {"contours": ("chain reversed", [[circ(b,30,18)] for b in parts])}, **H(18.5, 8))
-    op("bore", "5 Finish bore D20.2", 29, {"circularFaces": ("faces", [f for b in parts for f in cyl(b,20.2)])}, **H(18.5, -0.5))
-    op("contour2d", "6 Finish flange outline", 29, {"contours": ("chain", [outline(b) for b in parts])}, **H(8.3, -0.2))
+    op("contour2d", "4 Finish boss D30", 27, {"contours": ("chain reversed", [[circ(b,30,18)] for b in parts])}, **H(18.5, 8), tool_feedCutting="450 mm/min")
+    op("bore", "5 Finish bore D20.2", 27, {"circularFaces": ("faces", [f for b in parts for f in cyl(b,20.2)])}, **H(18.5, -0.5), tool_feedCutting="450 mm/min")
+    op("contour2d", "6 Finish flange outline", 27, {"contours": ("chain", [outline(b) for b in parts])}, **H(8.3, -0.2), tool_feedCutting="450 mm/min")
     op("chamfer2d", "7 Chamfer bore 0.5", 10, {"contours": ("chain reversed", [[circ(b,20.2,18)] for b in parts])}, chamferWidth="0.5 mm", chamferTipOffset="0.4 mm", chamferClearance="0.2 mm")
     post(c, s)
-def post(c, s):   # one NC program per tool (Personal Use licence)
+def post(c, s):   # one tool per NC program (Personal Use licence); roughing and finishing use the same end mill, kept apart for measuring
     import os, time
     f = c.generateToolpath(s); t = time.time()
     while not f.isGenerationCompleted and time.time()-t < 60: adsk.doEvents(); time.sleep(.1)
@@ -80,7 +80,7 @@ def post(c, s):   # one NC program per tool (Personal Use licence)
     for o in s.allOperations: print(o.name, "ok" if o.isToolpathValid and not o.error else "FAILED "+o.error[:200], "|", o.warning[:110].replace("\n"," "), "|", round(c.getMachiningTime(o, 1.0, 204, 5).machiningTime), "s")
     for n in list(c.ncPrograms): n.deleteMe()
     P = adsk.cam.CAMManager.get().libraryManager.postLibrary.postConfigurationAtURL(adsk.core.URL.create("system://linuxcnc.cps"))
-    for nr, nm, ops in (("1","mill 8 mm","1 2 3"),("2","mill 6 mm","4 5 6"),("3","chamfer","7")):
+    for nr, nm, ops in (("1","rough 8 mm","1 2 3"),("2","finish 8 mm","4 5 6"),("3","chamfer","7")):
         i = c.ncPrograms.createInput(); i.displayName = f"{nr} {nm}"; i.operations = [o for o in s.allOperations if o.name[:1] in ops.split()]; p = i.parameters
         p.itemByName("nc_program_name").expression = f"'100{nr}'"; p.itemByName("nc_program_comment").expression = f"'Spit bearing {nm}'"; p.itemByName("nc_program_output_folder").expression = f"'{out}'"
         n = c.ncPrograms.add(i); n.postConfiguration = P; print(n.name, len(i.operations), "posted", n.postProcess(adsk.cam.NCProgramPostProcessOptions.create()), n.error[:150])
